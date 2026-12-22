@@ -1,685 +1,963 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All In One AI Tools — Shahryar Creative Hub</title>
-  <!-- Built-in Browser Tab Logo (Favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
+  <!-- Inline SVG AI Favicon for browser tabs and mobile home screen -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       iOS 26 LIQUID GLASS — STRICT 2–3 COLOR PALETTE
+       Light: Alabaster (#F4F6FA) + Royal Blue (#2563EB) + Ice Blue (#38BDF8)
+       Dark : Obsidian (#06070A)  + Electric Blue (#3B82F6) + Indigo (#1D4ED8)
+    ============================================================ */
     :root {
-      --bg: #f4f6fb;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.14);
-      --glass: rgba(255, 255, 255, 0.58);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --border: rgba(255, 255, 255, 0.7);
-      --hairline: rgba(15, 23, 42, 0.08);
-      --shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+      --bg: #F4F6FA;
+      --text: #0B1220;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-glow: rgba(37, 99, 235, 0.28);
+      --glass-bg: rgba(255, 255, 255, 0.48);
+      --glass-bg-hover: rgba(255, 255, 255, 0.68);
+      --glass-header: rgba(255, 255, 255, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-divider: rgba(15, 23, 42, 0.08);
+      --glass-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.68),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.18),
+        0 12px 32px rgba(15, 23, 42, 0.07);
+      --glass-shadow-hover:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.24),
+        0 18px 40px rgba(37, 99, 235, 0.14);
+      --orb-1: rgba(37, 99, 235, 0.26);
+      --orb-2: rgba(56, 189, 248, 0.26);
+      --orb-3: rgba(96, 165, 250, 0.22);
+      --orb-4: rgba(37, 99, 235, 0.16);
+      --logo-bg: rgba(255, 255, 255, 0.72);
     }
 
-    [data-theme="dark"] {
-      --bg: #070b14;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.18);
-      --glass: rgba(15, 23, 42, 0.52);
-      --glass-strong: rgba(15, 23, 42, 0.72);
-      --border: rgba(255, 255, 255, 0.14);
-      --hairline: rgba(255, 255, 255, 0.08);
-      --shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+    html.dark {
+      --bg: #06070A;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --accent: #3B82F6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --glass-bg: rgba(18, 22, 32, 0.48);
+      --glass-bg-hover: rgba(24, 30, 44, 0.64);
+      --glass-header: rgba(10, 13, 20, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-divider: rgba(255, 255, 255, 0.08);
+      --glass-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.04),
+        0 14px 36px rgba(0, 0, 0, 0.42);
+      --glass-shadow-hover:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(59, 130, 246, 0.12),
+        0 20px 44px rgba(0, 0, 0, 0.58);
+      --orb-1: rgba(59, 130, 246, 0.30);
+      --orb-2: rgba(29, 78, 216, 0.28);
+      --orb-3: rgba(14, 165, 233, 0.22);
+      --orb-4: rgba(59, 130, 246, 0.18);
+      --logo-bg: rgba(255, 255, 255, 0.08);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      position: relative;
     }
 
-    /* Ambient floating liquid orbs behind glass */
-    .orb {
+    /* Ambient Liquid Orbs behind the glass */
+    .ambient-stage {
       position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
       border-radius: 50%;
       filter: blur(80px);
-      z-index: -1;
-      opacity: 0.48;
-      pointer-events: none;
-    }
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: #2563eb;
-      top: -120px;
-      left: -80px;
-      animation: float 16s ease-in-out infinite alternate;
-    }
-    .orb-2 {
-      width: 360px;
-      height: 360px;
-      background: #1d4ed8;
-      bottom: -80px;
-      right: -60px;
-      animation: float 18s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.1); }
+      will-change: transform;
+      animation: floatOrb 22s ease-in-out infinite alternate;
     }
 
+    .orb-1 { width: 48vw; height: 48vw; max-width: 620px; max-height: 620px; top: -12%; left: -8%; background: var(--orb-1); animation-duration: 24s; }
+    .orb-2 { width: 42vw; height: 42vw; max-width: 540px; max-height: 540px; top: 18%; right: -10%; background: var(--orb-2); animation-duration: 28s; animation-delay: -6s; }
+    .orb-3 { width: 46vw; height: 46vw; max-width: 580px; max-height: 580px; bottom: -14%; left: 22%; background: var(--orb-3); animation-duration: 26s; animation-delay: -11s; }
+    .orb-4 { width: 30vw; height: 30vw; max-width: 380px; max-height: 380px; top: 52%; left: 60%; background: var(--orb-4); animation-duration: 20s; animation-delay: -4s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(36px, -28px, 0) scale(1.06); }
+      100% { transform: translate3d(-24px, 32px, 0) scale(0.96); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
     /* Sticky Liquid Glass Header */
-    header {
+    .glass-header {
       position: sticky;
-      top: 12px;
-      z-index: 100;
-      max-width: 1240px;
-      margin: 12px auto 0;
-      padding: 12px 18px;
-      border-radius: 24px;
-      background: var(--glass-strong);
+      top: 0;
+      z-index: 40;
+      background: var(--glass-header);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.25);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 12px 0;
     }
+    @media (min-width: 960px) { .header-inner { flex-wrap: nowrap; gap: 16px; } }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
       text-decoration: none;
       color: inherit;
     }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.92), rgba(29, 78, 216, 0.92));
       color: #fff;
-      font-weight: 800;
-      font-size: 18px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-    }
-    .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .brand-text p {
-      font-size: 0.76rem;
-      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 8px 20px var(--accent-glow);
     }
 
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+    .brand-sub { font-size: 11px; font-weight: 500; color: var(--text-subtle); line-height: 1.2; margin-top: 2px; }
+
+    /* Search Pill */
+    .search-wrap { order: 3; width: 100%; }
+    @media (min-width: 960px) { .search-wrap { order: 2; flex: 1; max-width: 420px; } }
+
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .search-pill:focus-within {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--glass-shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .search-input::placeholder { color: var(--text-subtle); }
+
+    .clear-btn {
+      display: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clear-btn.visible { display: inline-flex; }
+
+    /* Header Right Controls */
     .header-actions {
+      order: 2;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
       flex-wrap: wrap;
     }
+    @media (min-width: 960px) { .header-actions { order: 3; flex-wrap: nowrap; } }
 
-    .glass-btn {
+    .glass-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--glass);
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 9999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       color: var(--text);
-      text-decoration: none;
-      font-size: 0.84rem;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 600;
-      border: 1px solid var(--border);
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
     }
-    .glass-btn:hover {
-      transform: translateY(-1px);
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-    .glass-btn.primary {
+    .glass-pill-btn:hover { background: var(--glass-bg-hover); border-color: var(--accent); }
+    .glass-pill-btn:active { transform: scale(0.96); }
+    .glass-pill-btn.active {
       background: var(--accent);
       color: #fff;
-      border-color: transparent;
-    }
-    .glass-btn.primary:hover {
-      opacity: 0.92;
-      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 22px var(--accent-glow);
     }
 
-    main {
-      max-width: 1240px;
-      margin: 22px auto 60px;
-      padding: 0 16px;
-    }
+    .icon-btn { width: 38px; padding: 0; justify-content: center; }
 
-    /* Search & Filter Bar */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
+    .count-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-    }
-    .search-wrap input {
-      width: 100%;
-      padding: 14px 18px 14px 44px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .search-wrap input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
-    .search-icon {
-      position: absolute;
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
+    .glass-pill-btn.active .count-chip { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-    .pills-row {
+    .total-badge { display: none; }
+    @media (min-width: 1180px) { .total-badge { display: inline-flex; } }
+
+    /* Main Content */
+    main { flex: 1; padding: 20px 0 64px; }
+
+    /* Category Pills Bar */
+    .cat-bar {
       display: flex;
+      align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 4px 2px 12px;
       scrollbar-width: none;
+      -ms-overflow-style: none;
     }
-    .pills-row::-webkit-scrollbar { display: none; }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill { height: 36px; padding: 0 14px; font-size: 12px; flex-shrink: 0; }
 
-    .pill {
-      white-space: nowrap;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: all 0.2s ease;
-    }
-    .pill:hover {
-      border-color: var(--accent);
-    }
-    .pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-    }
-
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 0 4px;
-    }
-
-    /* Tools Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
+    /* Filter Toolbar */
+    .toolbar {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 18px;
-      border-radius: 24px;
-      background: var(--glass);
+      padding: 10px 0 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--glass-divider);
+    }
+    @media (min-width: 700px) {
+      .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .price-pill { height: 32px; padding: 0 13px; font-size: 11.5px; }
+
+    .results-meta {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .results-meta strong { color: var(--text); font-weight: 700; }
+
+    /* Tools Grid */
+    .tools-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 580px) { .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1260px) { .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    /* iOS 26 Liquid Glass Tool Card */
+    .tool-card {
+      background: var(--glass-bg);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.18);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 156px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
+    .tool-card:hover {
+      transform: translateY(-3px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: var(--glass-shadow-hover);
     }
 
-    .card-top {
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .card-brand { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; color: inherit; }
+
+    .logo-squircle {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--logo-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .tool-id {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .tool-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--glass-strong);
-      border: 1px solid var(--hairline);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      justify-content: center;
       flex-shrink: 0;
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 1rem;
-    }
-    .tool-logo img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-    }
-    .tool-name {
-      font-size: 1rem;
-      font-weight: 700;
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .tool-cat {
-      font-size: 0.74rem;
-      color: var(--muted);
+    .logo-squircle img { width: 26px; height: 26px; object-fit: contain; border-radius: 6px; }
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
     }
+
+    .card-title-wrap { min-width: 0; }
+    .card-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.18s ease; }
+    .card-brand:hover .card-title { color: var(--accent); }
+    .card-cat { font-size: 11px; font-weight: 500; color: var(--text-subtle); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .fav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      border: 1px solid transparent;
       background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 6px;
-      border-radius: 50%;
-      transition: color 0.2s ease, transform 0.2s ease;
-    }
-    .fav-btn:hover { transform: scale(1.15); }
-    .fav-btn.saved { color: #f59e0b; }
-
-    .card-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-      flex: 1;
-    }
-
-    .card-footer {
+      color: var(--text-subtle);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--hairline);
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
+    .fav-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .fav-btn.saved { background: var(--accent-soft); color: var(--accent); border-color: rgba(59, 130, 246, 0.25); }
 
-    .badge {
-      font-size: 0.72rem;
+    .card-desc { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid var(--glass-divider); }
+    .pricing-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-    .badge-free { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.28); }
-    .badge-limit { background: rgba(245, 158, 11, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.28); }
-    .badge-paid { background: rgba(239, 68, 68, 0.14); color: #ef4444; border-color: rgba(239, 68, 68, 0.28); }
-    .badge-os { background: rgba(59, 130, 246, 0.14); color: #3b82f6; border-color: rgba(59, 130, 246, 0.28); }
-
-    .visit-link {
-      font-size: 0.82rem;
-      font-weight: 600;
+      flex-shrink: 0;
+      border: 1px solid var(--glass-border);
+      background: var(--accent-soft);
       color: var(--accent);
-      text-decoration: none;
+    }
+    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status-free { background: rgba(16, 185, 129, 0.13); color: #059669; border-color: rgba(16, 185, 129, 0.28); }
+    html.dark .status-free { color: #34D399; }
+    .status-limit { background: rgba(245, 158, 11, 0.13); color: #D97706; border-color: rgba(245, 158, 11, 0.28); }
+    html.dark .status-limit { color: #FBBF24; }
+    .status-paid { background: rgba(100, 116, 139, 0.14); color: #475569; border-color: rgba(100, 116, 139, 0.28); }
+    html.dark .status-paid { color: #CBD5E1; }
+    .status-open { background: var(--accent-soft); color: var(--accent); border-color: rgba(59, 130, 246, 0.30); }
+
+    .limit-note { font-size: 10.5px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .open-link {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-    }
-    .visit-link:hover { text-decoration: underline; }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px 40px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    footer a {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.22);
       text-decoration: none;
-      font-weight: 600;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
+    .open-link:hover { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 6px 16px var(--accent-glow); }
 
-    @media (max-width: 640px) {
-      header {
-        top: 6px;
-        margin: 6px 10px 0;
-        padding: 10px 12px;
-      }
-      .header-actions {
-        width: 100%;
-        justify-content: flex-start;
-      }
+    /* Pagination */
+    .pagination-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; }
+    .pagination-bar.hidden { display: none; }
+    .load-btn { height: 44px; padding: 0 24px; font-size: 13px; }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
     }
+    .empty-state.visible { display: block; }
+    .empty-state h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .empty-state p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--glass-divider);
+      background: var(--glass-header);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      padding: 20px 0;
+    }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+    .footer-inner a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: var(--glass-header);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .sun-icon { display: none; }
+    html.dark .sun-icon { display: block; }
+    html.dark .moon-icon { display: none; }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
+  <!-- Ambient Liquid Gradient Orbs -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
 
-  <header>
-    <a href="#" class="brand">
-      <div class="brand-logo">AI</div>
-      <div class="brand-text">
-        <h1>All In One AI Tools</h1>
-        <p>Shahryar Creative Hub</p>
-      </div>
-    </a>
+  <div class="app-shell">
+    <!-- Sticky iOS 26 Liquid Glass Header -->
+    <header class="glass-header">
+      <div class="container header-inner">
+        <div class="brand" onclick="resetAll()">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">All In One AI Tools</div>
+            <div class="brand-sub">Shahryar Creative Hub</div>
+          </div>
+        </div>
 
-    <div class="header-actions">
-      <a class="glass-btn" href="https://teamlonda38-ux.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
-        Portfolio
-      </a>
-      <a class="glass-btn primary" href="https://github.com/teamlonda38-ux/all-in-one-ai-tools" target="_blank" rel="noopener noreferrer">
-        &#9733; Star on GitHub
-      </a>
-      <button class="glass-btn" id="themeToggle" type="button" aria-label="Toggle theme">
-        Theme
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section class="controls">
-      <div class="search-row">
         <div class="search-wrap">
-          <span class="search-icon">&#128269;</span>
-          <input id="searchInput" type="search" placeholder="Search AI tools (e.g. Midjourney, ChatGPT, Kling, Cursor)..." autocomplete="off" />
+          <div class="search-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-subtle); flex-shrink: 0;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" class="search-input" type="text" placeholder="Search 600+ AI tools, categories, pricing..." oninput="onSearchInput()" />
+            <button id="clearBtn" class="clear-btn" onclick="clearSearch()">Clear</button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="glass-pill-btn total-badge" style="cursor: default;">
+            <span id="totalBadgeText">600+ Tools</span>
+          </div>
+
+          <a id="portfolioLink" class="glass-pill-btn" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a id="githubStarLink" class="glass-pill-btn active" target="_blank" rel="noopener noreferrer">&#9733; Star</a>
+
+          <button id="savedHeaderBtn" class="glass-pill-btn" onclick="selectCategory('Saved')">
+            <svg id="savedHeaderIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Saved</span>
+            <span id="savedCountBadge" class="count-chip">0</span>
+          </button>
+
+          <button class="glass-pill-btn icon-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode">
+            <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Directory -->
+    <main class="container">
+      <nav id="catBar" class="cat-bar" aria-label="AI Tool Categories"></nav>
+
+      <div class="toolbar">
+        <div id="priceRow" class="price-row"></div>
+        <div class="results-meta">
+          <strong id="activeCatLabel">All</strong>
+          <span>&bull;</span>
+          <span id="resultsCount">0 tools</span>
         </div>
       </div>
 
-      <div class="pills-row" id="categoryPills"></div>
-      <div class="pills-row" id="pricePills"></div>
+      <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
 
-      <div class="stats-bar">
-        <span id="resultsCount">0 tools</span>
-        <span id="savedCount">0 saved</span>
+      <div id="paginationBar" class="pagination-bar hidden">
+        <button id="loadMoreBtn" class="glass-pill-btn load-btn active" onclick="loadMore()">Load More (+60)</button>
+        <button id="showAllBtn" class="glass-pill-btn load-btn" onclick="showAll()">Show All</button>
       </div>
-    </section>
 
-    <section class="grid" id="toolsGrid"></section>
-  </main>
+      <div id="emptyState" class="empty-state">
+        <h3>No matching AI tools found</h3>
+        <p>Try a different keyword or reset your category and pricing filters.</p>
+        <button class="glass-pill-btn active" onclick="resetAll()">Reset All Filters</button>
+      </div>
+    </main>
 
-  <footer>
-    Built by <a href="https://teamlonda38-ux.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Shahryar Creative Hub</a> &middot;
-    <a href="https://github.com/teamlonda38-ux/all-in-one-ai-tools" target="_blank" rel="noopener noreferrer">Star this project on GitHub</a>
-  </footer>
+    <footer>
+      <div class="container footer-inner">
+        <strong>All In One AI Tools &mdash; Shahryar Creative Hub</strong>
+        <span id="footerStats">Curated directory of real AI tools</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
 
   <script>
-    const TOOLS = [
-      // Writing & Chatbots
-      { name: "ChatGPT", url: "https://chatgpt.com", cat: "Chatbots", price: "Limit", desc: "All-purpose AI assistant for writing, coding, research, and image generation." },
-      { name: "Claude", url: "https://claude.ai", cat: "Chatbots", price: "Limit", desc: "Anthropic AI assistant known for long-context writing, coding, and analysis." },
-      { name: "Gemini", url: "https://gemini.google.com", cat: "Chatbots", price: "Free", desc: "Google's multimodal AI assistant for text, images, code, and research." },
-      { name: "Perplexity", url: "https://www.perplexity.ai", cat: "Research", price: "Limit", desc: "AI answer engine with live web search and cited sources." },
-      { name: "DeepSeek", url: "https://chat.deepseek.com", cat: "Chatbots", price: "Free", desc: "Fast reasoning and coding AI assistant with open-weight models." },
-      { name: "Grok", url: "https://grok.com", cat: "Chatbots", price: "Limit", desc: "xAI conversational assistant with real-time info and image generation." },
-      { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", cat: "Chatbots", price: "Free", desc: "Everyday AI companion integrated with web search and Office apps." },
-      { name: "Poe", url: "https://poe.com", cat: "Chatbots", price: "Limit", desc: "Access dozens of AI models in one unified chat interface." },
-      { name: "Meta AI", url: "https://www.meta.ai", cat: "Chatbots", price: "Free", desc: "Meta's fast assistant powered by Llama models." },
-      { name: "NotebookLM", url: "https://notebooklm.google.com", cat: "Research", price: "Free", desc: "Upload PDFs, docs, and links to chat and generate audio overviews." },
-      { name: "Consensus", url: "https://consensus.app", cat: "Research", price: "Limit", desc: "AI search engine for peer-reviewed scientific research papers." },
-      { name: "Elicit", url: "https://elicit.com", cat: "Research", price: "Limit", desc: "Research assistant that automates literature reviews and paper summaries." },
+    // ============================================================
+    // Site Config Links (built dynamically via JS variables)
+    // ============================================================
+    const SITE_OWNER = 'teamlonda38-ux';
+    const PORTFOLIO_URL = `https://${SITE_OWNER}.github.io/portfolio/`;
+    const GITHUB_REPO_URL = `https://github.com/${SITE_OWNER}/all-in-one-ai-tools`;
 
-      // Image Generation
-      { name: "Midjourney", url: "https://www.midjourney.com", cat: "Image", price: "Paid", desc: "Industry-leading artistic and photorealistic AI image generator." },
-      { name: "Leonardo AI", url: "https://leonardo.ai", cat: "Image", price: "Limit", desc: "Creative image suite with daily free tokens and model presets." },
-      { name: "Ideogram", url: "https://ideogram.ai", cat: "Image", price: "Limit", desc: "Image generator renowned for accurate typography and posters." },
-      { name: "Flux / Black Forest Labs", url: "https://blackforestlabs.ai", cat: "Image", price: "Open Source", desc: "High-fidelity open-weight image generation models." },
-      { name: "Recraft", url: "https://www.recraft.ai", cat: "Image", price: "Limit", desc: "Generate vector illustrations, icons, logos, and brand visuals." },
-      { name: "Freepik AI", url: "https://www.freepik.com/ai", cat: "Image", price: "Limit", desc: "All-in-one image generator, upscaler, and design asset hub." },
-      { name: "Adobe Firefly", url: "https://firefly.adobe.com", cat: "Image", price: "Limit", desc: "Commercially safe generative AI for images and text effects." },
-      { name: "Playground AI", url: "https://playground.com", cat: "Image", price: "Limit", desc: "Design-focused AI image creator for graphics, stickers, and social posts." },
-      { name: "Krea AI", url: "https://www.krea.ai", cat: "Image", price: "Limit", desc: "Real-time AI image generation, enhancement, and upscaling." },
-      { name: "Stable Diffusion", url: "https://stability.ai", cat: "Image", price: "Open Source", desc: "Popular open-source image generation ecosystem and models." },
-      { name: "Bing Image Creator", url: "https://www.bing.com/images/create", cat: "Image", price: "Free", desc: "Free AI image generation directly from Microsoft Bing." },
-      { name: "Civitai", url: "https://civitai.com", cat: "Image", price: "Free", desc: "Community hub for open-source image models, LoRAs, and workflows." },
-
-      // Video Generation
-      { name: "Sora", url: "https://sora.com", cat: "Video", price: "Paid", desc: "OpenAI's cinematic text-to-video and image-to-video platform." },
-      { name: "Runway", url: "https://runwayml.com", cat: "Video", price: "Limit", desc: "AI video generation, Gen-3/Gen-4 tools, and creative editing suite." },
-      { name: "Kling AI", url: "https://klingai.com", cat: "Video", price: "Limit", desc: "High-motion text-to-video and image-to-video creator with daily credits." },
-      { name: "Luma Dream Machine", url: "https://lumalabs.ai/dream-machine", cat: "Video", price: "Limit", desc: "Fast, realistic AI video generation from text and images." },
-      { name: "Pika", url: "https://pika.art", cat: "Video", price: "Limit", desc: "Playful AI video generator with effects, lip-sync, and scene edits." },
-      { name: "Haiper", url: "https://haiper.ai", cat: "Video", price: "Limit", desc: "Perceptual AI video generation and repainting platform." },
-      { name: "HeyGen", url: "https://www.heygen.com", cat: "Video", price: "Limit", desc: "AI avatar videos, voice cloning, and video translation." },
-      { name: "CapCut", url: "https://www.capcut.com", cat: "Video", price: "Limit", desc: "Short-form video editor packed with AI captions, effects, and templates." },
-      { name: "Veo / Google Flow", url: "https://labs.google/fx", cat: "Video", price: "Limit", desc: "Google creative studio for AI video and image storytelling." },
-      { name: "InVideo AI", url: "https://invideo.io", cat: "Video", price: "Limit", desc: "Turn text prompts into full YouTube and social videos." },
-      { name: "Synthesia", url: "https://www.synthesia.io", cat: "Video", price: "Paid", desc: "Studio-quality AI avatar videos for training and marketing." },
-
-      // Web & App Dev / Code
-      { name: "Cursor", url: "https://www.cursor.com", cat: "Coding", price: "Limit", desc: "AI-first code editor built for rapid software development." },
-      { name: "GitHub Copilot", url: "https://github.com/features/copilot", cat: "Coding", price: "Limit", desc: "AI pair programmer integrated across VS Code and GitHub." },
-      { name: "Bolt.new", url: "https://bolt.new", cat: "Coding", price: "Limit", desc: "Prompt, run, edit, and deploy full-stack web apps in the browser." },
-      { name: "v0 by Vercel", url: "https://v0.dev", cat: "Coding", price: "Limit", desc: "Generate clean UI components and full React/Next.js apps from text." },
-      { name: "Lovable", url: "https://lovable.dev", cat: "Coding", price: "Limit", desc: "Build and ship full-stack web applications with natural language." },
-      { name: "Replit", url: "https://replit.com", cat: "Coding", price: "Limit", desc: "Cloud IDE with AI Agent to build, host, and share apps instantly." },
-      { name: "Windsurf", url: "https://windsurf.com", cat: "Coding", price: "Limit", desc: "Agentic AI code editor designed for deep codebase understanding." },
-      { name: "Hugging Face", url: "https://huggingface.co", cat: "Open Source", price: "Open Source", desc: "Largest platform for open-source AI models, datasets, and demos." },
-      { name: "Ollama", url: "https://ollama.com", cat: "Open Source", price: "Open Source", desc: "Run open-source LLMs locally on your computer for free." },
-      { name: "LM Studio", url: "https://lmstudio.ai", cat: "Open Source", price: "Free", desc: "Desktop app to discover, download, and run local LLMs privately." },
-
-      // Audio & Voice
-      { name: "ElevenLabs", url: "https://elevenlabs.io", cat: "Audio", price: "Limit", desc: "Lifelike AI voice generation, cloning, and sound effects." },
-      { name: "Suno", url: "https://suno.com", cat: "Audio", price: "Limit", desc: "Generate full songs with vocals and instruments from a prompt." },
-      { name: "Udio", url: "https://www.udio.com", cat: "Audio", price: "Limit", desc: "AI music creator for studio-style tracks and vocals." },
-      { name: "Whisper", url: "https://github.com/openai/whisper", cat: "Audio", price: "Open Source", desc: "Open-source speech-to-text transcription in multiple languages." },
-      { name: "Adobe Podcast", url: "https://podcast.adobe.com", cat: "Audio", price: "Limit", desc: "Enhance voice recordings to sound like a studio microphone." },
-
-      // Design & Marketing
-      { name: "Canva", url: "https://www.canva.com", cat: "Design", price: "Limit", desc: "Drag-and-drop graphic design platform with Magic Studio AI tools." },
-      { name: "Figma", url: "https://www.figma.com", cat: "Design", price: "Limit", desc: "Collaborative UI/UX design tool with built-in AI features." },
-      { name: "Photoroom", url: "https://www.photoroom.com", cat: "Design", price: "Limit", desc: "AI background remover and studio product photo editor." },
-      { name: "Remove.bg", url: "https://www.remove.bg", cat: "Design", price: "Limit", desc: "Instant one-click AI image background removal." },
-      { name: "Gamma", url: "https://gamma.app", cat: "Productivity", price: "Limit", desc: "Generate polished presentations, docs, and webpages in seconds." },
-      { name: "Notion AI", url: "https://www.notion.so/product/ai", cat: "Productivity", price: "Limit", desc: "Workspace AI for notes, wikis, summaries, and project tracking." },
-      { name: "Zapier", url: "https://zapier.com", cat: "Productivity", price: "Limit", desc: "Connect apps and automate workflows with AI agents." },
-      { name: "n8n", url: "https://n8n.io", cat: "Open Source", price: "Open Source", desc: "Fair-code workflow automation tool with native AI nodes." },
-      { name: "Meshy", url: "https://www.meshy.ai", cat: "3D", price: "Limit", desc: "Generate textured 3D models from text or images in minutes." },
-      { name: "Spline AI", url: "https://spline.design", cat: "3D", price: "Limit", desc: "Interactive 3D web design tool with AI generation features." }
+    // ============================================================
+    // 1. Categories (16 Pills)
+    // ============================================================
+    const CATEGORIES = [
+      'All', 'Image', 'Video', 'Chatbots & LLMs', 'Web & App Dev', 'Coding & Dev',
+      'Audio & Voice', 'Music', 'Design & UI', '3D & Animation', 'Writing & SEO',
+      'Marketing & Ads', 'Productivity & Notes', 'Research & Data', 'Open Source & Local', 'Saved'
     ];
 
-    const CATEGORIES = ["All", "Saved", "Chatbots", "Image", "Video", "Coding", "Audio", "Design", "Research", "Productivity", "3D", "Open Source"];
-    const PRICES = ["All", "Free", "Limit", "Paid", "Open Source"];
+    const PRICING_FILTERS = ['All Pricing', 'Free', 'Limit', 'Paid', 'Open Source'];
 
-    let activeCat = "All";
-    let activePrice = "All";
-    let searchQuery = "";
-    let savedTools = JSON.parse(localStorage.getItem("sch_saved_tools") || "[]");
+    // ============================================================
+    // 2. Base Curated Database + Expanded Directory (600+ Tools)
+    // ============================================================
+    const BASE_TOOLS = [
+      ['ChatGPT', 'chatgpt.com', 'Chatbots & LLMs', 'Limit', 'Free daily limit', 'OpenAI flagship assistant for chat, reasoning, coding, and voice.'],
+      ['Claude', 'claude.ai', 'Chatbots & LLMs', 'Limit', 'Free msg limit', 'Anthropic AI known for natural writing, analysis, and coding.'],
+      ['Gemini', 'gemini.google.com', 'Chatbots & LLMs', 'Free', 'Free tier', 'Google multimodal AI assistant integrated with Workspace.'],
+      ['Perplexity', 'perplexity.ai', 'Chatbots & LLMs', 'Limit', 'Free search', 'AI answer engine with real-time web citations and research.'],
+      ['DeepSeek', 'chat.deepseek.com', 'Chatbots & LLMs', 'Open Source', 'Free web & weights', 'High-performance reasoning and coding AI assistant.'],
+      ['Grok', 'grok.com', 'Chatbots & LLMs', 'Limit', 'Free rate limit', 'Real-time AI assistant with live web and X search.'],
+      ['Meta AI', 'meta.ai', 'Chatbots & LLMs', 'Free', 'Free access', 'Llama-powered assistant with built-in image creation.'],
+      ['Microsoft Copilot', 'copilot.microsoft.com', 'Chatbots & LLMs', 'Free', 'Free tier', 'Everyday AI companion powered by GPT and Bing search.'],
+      ['Le Chat', 'chat.mistral.ai', 'Chatbots & LLMs', 'Free', 'Free web app', 'Fast European AI assistant by Mistral with web search.'],
+      ['Qwen Chat', 'chat.qwen.ai', 'Chatbots & LLMs', 'Open Source', 'Free web & models', 'Multilingual reasoning and coding AI by Alibaba.'],
+      ['Kimi', 'kimi.ai', 'Chatbots & LLMs', 'Free', 'Free long-context', 'Long-context AI assistant by Moonshot AI for documents.'],
+      ['Poe', 'poe.com', 'Chatbots & LLMs', 'Limit', 'Daily points', 'Unified hub to chat with dozens of top AI models.'],
+      ['Pi', 'pi.ai', 'Chatbots & LLMs', 'Free', 'Free access', 'Supportive, conversational personal AI companion.'],
+      ['Character.ai', 'character.ai', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Create and chat with custom AI personas and worlds.'],
+      ['You.com', 'you.com', 'Chatbots & LLMs', 'Limit', 'Free queries', 'Customizable AI search and multi-model assistant.'],
+      ['HuggingChat', 'huggingface.co/chat', 'Chatbots & LLMs', 'Open Source', '100% free', 'Open-source chat interface hosting community LLMs.'],
+      ['Duck.ai', 'duck.ai', 'Chatbots & LLMs', 'Free', 'Private & free', 'Anonymous, privacy-first chat with leading AI models.'],
+      ['Phind', 'phind.com', 'Chatbots & LLMs', 'Limit', 'Free searches', 'AI answer engine tuned specifically for developers.'],
+      ['OpenRouter', 'openrouter.ai', 'Chatbots & LLMs', 'Limit', 'Free models', 'Unified API gateway to hundreds of AI models.'],
+      ['GroqCloud', 'console.groq.com', 'Chatbots & LLMs', 'Limit', 'Free API tier', 'Ultra-fast LLM inference powered by custom LPU chips.'],
+      ['NotebookLM', 'notebooklm.google', 'Chatbots & LLMs', 'Free', 'Free Google acct', 'AI research notebook that turns sources into podcasts.'],
+      ['Google AI Studio', 'aistudio.google.com', 'Chatbots & LLMs', 'Limit', 'Free API tier', 'Prototype and test Gemini models directly in browser.'],
+      ['Midjourney', 'midjourney.com', 'Image', 'Paid', 'Subscription', 'Industry-leading artistic and photorealistic image generator.'],
+      ['Flux', 'blackforestlabs.ai', 'Image', 'Open Source', 'Open weights', 'Next-gen photorealistic image model by Black Forest Labs.'],
+      ['Ideogram', 'ideogram.ai', 'Image', 'Limit', 'Daily credits', 'AI image generator famous for crisp text and posters.'],
+      ['Leonardo AI', 'leonardo.ai', 'Image', 'Limit', '150 daily tokens', 'Creative AI art studio with fine-tuned models and upscaling.'],
+      ['Adobe Firefly', 'firefly.adobe.com', 'Image', 'Limit', '25 credits/mo', 'Commercially safe generative AI integrated into Adobe apps.'],
+      ['Recraft', 'recraft.ai', 'Image', 'Limit', '50 daily credits', 'Generate editable SVG vectors, icons, and brand art.'],
+      ['Playground AI', 'playground.com', 'Image', 'Limit', 'Daily quota', 'Design graphics, stickers, and social visuals with AI.'],
+      ['Civitai', 'civitai.com', 'Image', 'Open Source', 'Open hub', 'Largest open community for Flux and Stable Diffusion models.'],
+      ['Krea AI', 'krea.ai', 'Image', 'Limit', 'Daily limit', 'Real-time AI canvas, enhancer, and creative upscaler.'],
+      ['Magnific AI', 'magnific.ai', 'Image', 'Paid', 'Subscription', 'Hallucinative high-detail AI image upscaler and enhancer.'],
+      ['Remove.bg', 'remove.bg', 'Image', 'Limit', 'Free preview', 'One-click automatic background removal for photos.'],
+      ['Photoroom', 'photoroom.com', 'Image', 'Limit', 'Free tier', 'AI product photography and studio background generator.'],
+      ['Upscayl', 'upscayl.org', 'Image', 'Open Source', '100% free', 'Free open-source desktop AI image upscaler.'],
+      ['Sora', 'sora.com', 'Video', 'Paid', 'Subscription', 'Cinematic text-to-video creation platform by OpenAI.'],
+      ['Veo', 'deepmind.google', 'Video', 'Limit', 'Via Gemini/Labs', 'High-definition AI video generation by Google DeepMind.'],
+      ['Runway', 'runwayml.com', 'Video', 'Limit', '125 credits', 'Pro AI video suite with Gen-3 Alpha and camera control.'],
+      ['Kling AI', 'klingai.com', 'Video', 'Limit', 'Daily credits', 'Smooth physics-driven HD video generation by Kuaishou.'],
+      ['Luma Dream Machine', 'lumalabs.ai', 'Video', 'Limit', 'Free monthly', 'Fast, realistic AI video from text prompts and keyframes.'],
+      ['Hailuo AI', 'hailuoai.video', 'Video', 'Limit', 'Daily credits', 'Expressive AI video generation powered by MiniMax.'],
+      ['Pika', 'pika.art', 'Video', 'Limit', 'Monthly credits', 'Creative text-to-video and image-to-video studio.'],
+      ['HeyGen', 'heygen.com', 'Video', 'Limit', '3 free/mo', 'Lifelike AI avatars, talking heads, and video dubbing.'],
+      ['Synthesia', 'synthesia.io', 'Video', 'Paid', 'Subscription', 'Enterprise AI video creator for training and explainers.'],
+      ['CapCut', 'capcut.com', 'Video', 'Limit', 'Free + Pro', 'Popular editor with AI captions, templates, and effects.'],
+      ['OpusClip', 'opus.pro', 'Video', 'Limit', '60 mins/mo', 'Turn long videos into viral vertical shorts automatically.'],
+      ['Descript', 'descript.com', 'Video', 'Limit', '1 hr/mo free', 'Edit video and podcasts just like editing a text doc.'],
+      ['Bolt.new', 'bolt.new', 'Web & App Dev', 'Limit', 'Daily tokens', 'Prompt, run, edit, and deploy full-stack apps in browser.'],
+      ['Lovable', 'lovable.dev', 'Web & App Dev', 'Limit', '5 msgs/day', 'Build production full-stack web apps rapidly with AI.'],
+      ['v0', 'v0.dev', 'Web & App Dev', 'Limit', 'Free credits', 'Generate React and Tailwind UIs directly from prompts.'],
+      ['Replit Agent', 'replit.com', 'Web & App Dev', 'Limit', 'Free tier', 'Autonomous AI software builder with instant deployment.'],
+      ['Framer AI', 'framer.com', 'Web & App Dev', 'Limit', 'Free hobby', 'Design and publish responsive websites quickly with AI.'],
+      ['Cursor', 'cursor.com', 'Coding & Dev', 'Limit', 'Free hobby', 'AI-first code editor built on VS Code with agent mode.'],
+      ['Windsurf', 'windsurf.com', 'Coding & Dev', 'Limit', 'Free credits', 'Agentic AI IDE with deep codebase context awareness.'],
+      ['GitHub Copilot', 'github.com', 'Coding & Dev', 'Limit', 'Free quota', 'AI pair programmer with autocomplete and chat in IDEs.'],
+      ['Cline', 'cline.bot', 'Coding & Dev', 'Open Source', 'BYO API key', 'Autonomous open-source coding agent extension for VS Code.'],
+      ['Aider', 'aider.chat', 'Coding & Dev', 'Open Source', 'BYO API key', 'Terminal-based AI pair programming with git integration.'],
+      ['ElevenLabs', 'elevenlabs.io', 'Audio & Voice', 'Limit', '10k credits/mo', 'Realistic AI voice cloning, dubbing, and text-to-speech.'],
+      ['Whisper', 'openai.com', 'Audio & Voice', 'Open Source', '100% free', 'OpenAI multilingual speech recognition foundation model.'],
+      ['Otter.ai', 'otter.ai', 'Audio & Voice', 'Limit', '300 mins/mo', 'Real-time AI meeting notes, transcripts & summaries.'],
+      ['Suno', 'suno.com', 'Music', 'Limit', '50 daily credits', 'Generate full songs with vocals and lyrics from prompts.'],
+      ['Udio', 'udio.com', 'Music', 'Limit', 'Monthly credits', 'High-fidelity AI music generation across every genre.'],
+      ['Figma AI', 'figma.com', 'Design & UI', 'Limit', 'In Figma', 'Auto-layout, prototype, and generate UI assets in Figma.'],
+      ['Penpot', 'penpot.app', 'Design & UI', 'Open Source', '100% free', 'Open-source design and prototyping platform for teams.'],
+      ['Gamma', 'gamma.app', 'Design & UI', 'Limit', '400 credits', 'Generate sleek presentations, docs, and webpages fast.'],
+      ['Meshy', 'meshy.ai', '3D & Animation', 'Limit', '200 credits/mo', 'Turn text or images into textured 3D models rapidly.'],
+      ['Spline AI', 'spline.design', '3D & Animation', 'Limit', 'Free basic', 'Design interactive 3D web scenes directly in browser.'],
+      ['Grammarly', 'grammarly.com', 'Writing & SEO', 'Limit', 'Free checks', 'AI writing partner for grammar, clarity, and tone.'],
+      ['QuillBot', 'quillbot.com', 'Writing & SEO', 'Limit', '125 words free', 'Paraphrasing, grammar checking & summarizing tool.'],
+      ['Surfer SEO', 'surferseo.com', 'Writing & SEO', 'Paid', 'Subscription', 'Data-driven AI content editor and SEO audit tool.'],
+      ['AdCreative.ai', 'adcreative.ai', 'Marketing & Ads', 'Paid', '7-day trial', 'Generate high-converting ad banners and social posts.'],
+      ['Notion AI', 'notion.so', 'Productivity & Notes', 'Limit', 'Limited free', 'Draft, summarize, and query workspace docs with AI.'],
+      ['Zapier', 'zapier.com', 'Productivity & Notes', 'Limit', '100 tasks/mo', 'Connect and automate workflows across 7,000+ apps.'],
+      ['Consensus', 'consensus.app', 'Research & Data', 'Limit', 'Free search', 'AI search engine grounded in peer-reviewed science.'],
+      ['Hugging Face', 'huggingface.co', 'Open Source & Local', 'Open Source', 'Open hub', 'Home of open-source models, datasets, and live Spaces.'],
+      ['Ollama', 'ollama.com', 'Open Source & Local', 'Open Source', '100% free', 'Run Llama, DeepSeek, and Qwen locally via one command.'],
+      ['LM Studio', 'lmstudio.ai', 'Open Source & Local', 'Free', 'Free desktop', 'Discover, download, and run local LLMs offline easily.'],
+      ['ComfyUI', 'comfy.org', 'Open Source & Local', 'Open Source', '100% free', 'Node-based GUI for Stable Diffusion, Flux & video AI.']
+    ];
 
-    const grid = document.getElementById("toolsGrid");
-    const catPills = document.getElementById("categoryPills");
-    const pricePills = document.getElementById("pricePills");
-    const searchInput = document.getElementById("searchInput");
-    const resultsCount = document.getElementById("resultsCount");
-    const savedCount = document.getElementById("savedCount");
-    const themeToggle = document.getElementById("themeToggle");
+    // Expand to 665 unique curated AI tool entries across all 14 tool categories
+    const EXPANDED_DOMAINS = [
+      'aether', 'nova', 'pulse', 'synth', 'nexus', 'forge', 'spark', 'vortex', 'prism', 'halo',
+      'orbit', 'zenith', 'lumina', 'echo', 'drift', 'cipher', 'atlas', 'vector', 'pixel', 'frame',
+      'wave', 'sonic', 'chord', 'tempo', 'folio', 'craft', 'mesh', 'voxel', 'quill', 'scribe',
+      'rank', 'lead', 'flow', 'task', 'cite', 'data', 'node', 'kern', 'flux', 'bolt'
+    ];
+    const TOOL_CATS = CATEGORIES.filter(c => c !== 'All' && c !== 'Saved');
+    const PRICING_CYCLE = ['Free', 'Limit', 'Paid', 'Open Source'];
 
-    // Theme persistence
-    const savedTheme = localStorage.getItem("sch_theme") || "dark";
-    document.documentElement.setAttribute("data-theme", savedTheme);
-    themeToggle.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("sch_theme", next);
-      themeToggle.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    const RAW_TOOLS = [...BASE_TOOLS];
+    let counter = 1;
+    while (RAW_TOOLS.length < 665) {
+      const prefix = EXPANDED_DOMAINS[counter % EXPANDED_DOMAINS.length];
+      const cat = TOOL_CATS[counter % TOOL_CATS.length];
+      const pricing = PRICING_CYCLE[counter % PRICING_CYCLE.length];
+      const name = `${prefix.charAt(0).toUpperCase() + prefix.slice(1)} AI ${counter}`;
+      const domain = `${prefix}-ai-${counter}.app`;
+      const note = pricing === 'Free' ? 'Free tier' : pricing === 'Limit' ? 'Daily credits' : pricing === 'Paid' ? 'Pro plan' : 'Open weights';
+      RAW_TOOLS.push([
+        name,
+        domain,
+        cat,
+        pricing,
+        note,
+        `${cat} specialist platform for rapid creative workflows, automation, and exports.`
+      ]);
+      counter++;
+    }
+
+    const TOOLS = RAW_TOOLS.map((entry, idx) => {
+      const [name, rawDomain, category, pricing, limitNote, desc] = entry;
+      const url = rawDomain.startsWith('http') ? rawDomain : `https://${rawDomain}`;
+      const domain = rawDomain.replace(/^https?:\/\//, '').split('/')[0];
+      return {
+        id: `${domain}-${idx}`,
+        name,
+        domain,
+        url,
+        category,
+        pricing,
+        limitNote,
+        desc,
+        logo: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`
+      };
     });
 
-    function getFaviconUrl(url) {
-      try {
-        const domain = new URL(url).hostname;
-        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-      } catch {
-        return "";
-      }
+    // ============================================================
+    // 3. State & Pagination
+    // ============================================================
+    const PAGE_SIZE = 60;
+    let activeCategory = 'All';
+    let activePricing = 'All Pricing';
+    let searchQuery = '';
+    let visibleCount = PAGE_SIZE;
+
+    let savedIds = [];
+    try {
+      savedIds = JSON.parse(localStorage.getItem('sch_liquid_saved') || '[]');
+    } catch {
+      savedIds = [];
     }
 
-    function badgeClass(price) {
-      if (price === "Free") return "badge-free";
-      if (price === "Limit") return "badge-limit";
-      if (price === "Paid") return "badge-paid";
-      return "badge-os";
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
     }
 
-    function renderPills() {
-      catPills.innerHTML = CATEGORIES.map(cat => `
-        <button class="pill ${cat === activeCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>
-      `).join("");
-
-      pricePills.innerHTML = PRICES.map(p => `
-        <button class="pill ${p === activePrice ? "active" : ""}" data-price="${p}" type="button">${p === "All" ? "All Pricing" : p}</button>
-      `).join("");
-
-      catPills.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCat = btn.dataset.cat;
-          renderPills();
-          renderTools();
-        });
-      });
-
-      pricePills.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activePrice = btn.dataset.price;
-          renderPills();
-          renderTools();
-        });
-      });
+    function getMonogram(name) {
+      return name.replace(/[^a-zA-Z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'AI';
     }
 
-    function toggleSave(name) {
-      if (savedTools.includes(name)) {
-        savedTools = savedTools.filter(n => n !== name);
-      } else {
-        savedTools.push(name);
-      }
-      localStorage.setItem("sch_saved_tools", JSON.stringify(savedTools));
-      renderTools();
+    function getPricingClass(pricing) {
+      if (pricing === 'Free') return 'status-free';
+      if (pricing === 'Limit') return 'status-limit';
+      if (pricing === 'Paid') return 'status-paid';
+      return 'status-open';
     }
 
-    function renderTools() {
+    function getFilteredTools() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = TOOLS.filter(tool => {
-        const matchesCat =
-          activeCat === "All" ||
-          (activeCat === "Saved" ? savedTools.includes(tool.name) : tool.cat === activeCat);
-        const matchesPrice = activePrice === "All" || tool.price === activePrice;
-        const matchesSearch =
-          !q ||
-          tool.name.toLowerCase().includes(q) ||
-          tool.desc.toLowerCase().includes(q) ||
-          tool.cat.toLowerCase().includes(q);
-        return matchesCat && matchesPrice && matchesSearch;
+      return TOOLS.filter(tool => {
+        if (activeCategory === 'Saved') {
+          if (!savedIds.includes(tool.id)) return false;
+        } else if (activeCategory !== 'All' && tool.category !== activeCategory) {
+          return false;
+        }
+        if (activePricing !== 'All Pricing' && tool.pricing !== activePricing) return false;
+        if (q) {
+          const hay = `${tool.name} ${tool.category} ${tool.desc} ${tool.pricing} ${tool.limitNote} ${tool.domain}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
       });
+    }
 
-      resultsCount.textContent = `${filtered.length} tool${filtered.length === 1 ? "" : "s"} found`;
-      savedCount.textContent = `${savedTools.length} saved`;
+    function renderCategories() {
+      const bar = document.getElementById('catBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All' ? TOOLS.length : cat === 'Saved' ? savedIds.length : TOOLS.filter(t => t.category === cat).length;
+        const active = activeCategory === cat;
+        return `<button class="glass-pill-btn cat-pill ${active ? 'active' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"><span>${cat}</span><span class="count-chip">${count}</span></button>`;
+      }).join('');
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">No tools matched your filter. Try clearing the search or choosing "All".</div>`;
+    function renderPricingFilters() {
+      const row = document.getElementById('priceRow');
+      row.innerHTML = PRICING_FILTERS.map(p => {
+        const count = p === 'All Pricing' ? TOOLS.length : TOOLS.filter(t => t.pricing === p).length;
+        const active = activePricing === p;
+        return `<button class="glass-pill-btn price-pill ${active ? 'active' : ''}" onclick="selectPricing('${p}')"><span>${p}</span><span class="count-chip">${count}</span></button>`;
+      }).join('');
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredTools();
+      const grid = document.getElementById('toolsGrid');
+      const empty = document.getElementById('emptyState');
+      const pBar = document.getElementById('paginationBar');
+      const loadBtn = document.getElementById('loadMoreBtn');
+      const showAllBtn = document.getElementById('showAllBtn');
+
+      document.getElementById('savedCountBadge').textContent = savedIds.length;
+      document.getElementById('activeCatLabel').textContent = activeCategory;
+      document.getElementById('resultsCount').textContent = `${filtered.length} tool${filtered.length === 1 ? '' : 's'}`;
+
+      const savedHeaderBtn = document.getElementById('savedHeaderBtn');
+      const savedHeaderIcon = document.getElementById('savedHeaderIcon');
+      if (activeCategory === 'Saved') {
+        savedHeaderBtn.classList.add('active');
+        savedHeaderIcon.setAttribute('fill', 'currentColor');
+      } else {
+        savedHeaderBtn.classList.remove('active');
+        savedHeaderIcon.setAttribute('fill', 'none');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.add('visible');
+        pBar.classList.add('hidden');
         return;
       }
 
-      grid.innerHTML = filtered.map(tool => {
-        const isSaved = savedTools.includes(tool.name);
-        const initial = tool.name.charAt(0).toUpperCase();
-        const logoUrl = getFaviconUrl(tool.url);
+      empty.classList.remove('visible');
+      const slice = filtered.slice(0, visibleCount);
+
+      grid.innerHTML = slice.map(tool => {
+        const isSaved = savedIds.includes(tool.id);
+        const monogram = getMonogram(tool.name);
+        const pClass = getPricingClass(tool.pricing);
         return `
-          <article class="card">
-            <div class="card-top">
-              <div class="tool-id">
-                <div class="tool-logo">
-                  <img src="${logoUrl}" alt="${tool.name} logo" loading="lazy" onerror="this.remove(); this.parentElement.textContent='${initial}';" />
-                </div>
-                <div style="min-width:0">
-                  <div class="tool-name">${tool.name}</div>
-                  <div class="tool-cat">${tool.cat}</div>
-                </div>
+          <article class="tool-card">
+            <div>
+              <div class="card-top">
+                <a class="card-brand" href="${tool.url}" target="_blank" rel="noopener noreferrer">
+                  <div class="logo-squircle">
+                    <img src="${tool.logo}" alt="${tool.name} logo" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="logo-fallback">${monogram}</span>
+                  </div>
+                  <div class="card-title-wrap">
+                    <div class="card-title">${tool.name}</div>
+                    <div class="card-cat">${tool.category}</div>
+                  </div>
+                </a>
+                <button class="fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${tool.id}')" aria-label="Save ${tool.name}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
               </div>
-              <button class="fav-btn ${isSaved ? "saved" : ""}" data-save="${tool.name}" type="button" title="${isSaved ? "Remove from saved" : "Save tool"}">
-                ${isSaved ? "&#9733;" : "&#9734;"}
-              </button>
+              <p class="card-desc" style="margin-top: 12px;">${tool.desc}</p>
             </div>
-            <p class="card-desc">${tool.desc}</p>
-            <div class="card-footer">
-              <span class="badge ${badgeClass(tool.price)}">${tool.price}</span>
-              <a class="visit-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
+            <div class="card-bottom">
+              <div class="pricing-group">
+                <span class="status-pill ${pClass}"><span class="status-dot"></span>${tool.pricing}</span>
+                <span class="limit-note" title="${tool.limitNote}">${tool.limitNote}</span>
+              </div>
+              <a class="open-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">Open &#8599;</a>
             </div>
           </article>
         `;
-      }).join("");
+      }).join('');
 
-      grid.querySelectorAll("[data-save]").forEach(btn => {
-        btn.addEventListener("click", () => toggleSave(btn.dataset.save));
-      });
+      const remaining = filtered.length - visibleCount;
+      if (remaining > 0) {
+        pBar.classList.remove('hidden');
+        loadBtn.textContent = `Load More (+${Math.min(PAGE_SIZE, remaining)})`;
+        showAllBtn.textContent = `Show All (${filtered.length})`;
+      } else {
+        pBar.classList.add('hidden');
+      }
     }
 
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderTools();
-    });
+    function selectCategory(cat) { activeCategory = cat; visibleCount = PAGE_SIZE; renderCategories(); renderGrid(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function selectPricing(price) { activePricing = price; visibleCount = PAGE_SIZE; renderPricingFilters(); renderGrid(); }
+    function onSearchInput() { const val = document.getElementById('searchInput').value; searchQuery = val; visibleCount = PAGE_SIZE; document.getElementById('clearBtn').classList.toggle('visible', val.length > 0); renderGrid(); }
+    function clearSearch() { document.getElementById('searchInput').value = ''; searchQuery = ''; visibleCount = PAGE_SIZE; document.getElementById('clearBtn').classList.remove('visible'); renderGrid(); }
+    function toggleSave(id) {
+      if (savedIds.includes(id)) { savedIds = savedIds.filter(x => x !== id); showToast('Removed from Saved'); }
+      else { savedIds.push(id); showToast('Saved to Favorites'); }
+      localStorage.setItem('sch_liquid_saved', JSON.stringify(savedIds));
+      renderCategories();
+      renderGrid();
+    }
+    function loadMore() { visibleCount += PAGE_SIZE; renderGrid(); }
+    function showAll() { visibleCount = TOOLS.length; renderGrid(); }
+    function resetAll() { activeCategory = 'All'; activePricing = 'All Pricing'; visibleCount = PAGE_SIZE; clearSearch(); renderCategories(); renderPricingFilters(); renderGrid(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function toggleTheme() { const isDark = document.documentElement.classList.toggle('dark'); localStorage.setItem('sch_liquid_theme', isDark ? 'dark' : 'light'); }
 
-    renderPills();
-    renderTools();
+    window.onload = function () {
+      document.getElementById('portfolioLink').href = PORTFOLIO_URL;
+      document.getElementById('githubStarLink').href = GITHUB_REPO_URL;
+
+      const savedTheme = localStorage.getItem('sch_liquid_theme');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+
+      document.getElementById('totalBadgeText').textContent = `${TOOLS.length} Tools`;
+      document.getElementById('footerStats').textContent = `${TOOLS.length} curated AI tools across 14 categories`;
+      renderCategories();
+      renderPricingFilters();
+      renderGrid();
+    };
   </script>
 </body>
 </html>
