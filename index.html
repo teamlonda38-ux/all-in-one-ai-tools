@@ -1,1939 +1,685 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All In One AI Tools — Shahryar Creative Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Built-in Browser Tab Logo (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='800'%3EAI%3C/text%3E%3C/svg%3E" />
   <style>
-    /* ============================================================
-       iOS 26 LIQUID GLASS — STRICT 2–3 COLOR PALETTE
-       Light: Alabaster (#F4F6FA) + Royal Blue (#2563EB) + Ice Blue (#38BDF8)
-       Dark : Obsidian (#06070A)  + Electric Blue (#3B82F6) + Indigo (#1D4ED8)
-    ============================================================ */
     :root {
-      --bg: #F4F6FA;
-      --text: #0B1220;
-      --text-muted: #475569;
-      --text-subtle: #64748B;
-      --accent: #2563EB;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --accent-glow: rgba(37, 99, 235, 0.28);
-      --glass-bg: rgba(255, 255, 255, 0.48);
-      --glass-bg-hover: rgba(255, 255, 255, 0.68);
-      --glass-header: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-divider: rgba(15, 23, 42, 0.08);
-      --glass-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.68),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.18),
-        0 12px 32px rgba(15, 23, 42, 0.07);
-      --glass-shadow-hover:
-        inset 0 1px 1px rgba(255, 255, 255, 0.85),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.24),
-        0 18px 40px rgba(37, 99, 235, 0.14);
-      --orb-1: rgba(37, 99, 235, 0.26);
-      --orb-2: rgba(56, 189, 248, 0.26);
-      --orb-3: rgba(96, 165, 250, 0.22);
-      --orb-4: rgba(37, 99, 235, 0.16);
-      --logo-bg: rgba(255, 255, 255, 0.72);
+      --bg: #f4f6fb;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.14);
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --border: rgba(255, 255, 255, 0.7);
+      --hairline: rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
     }
 
-    html.dark {
-      --bg: #06070A;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --text-subtle: #64748B;
-      --accent: #3B82F6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --glass-bg: rgba(18, 22, 32, 0.48);
-      --glass-bg-hover: rgba(24, 30, 44, 0.64);
-      --glass-header: rgba(10, 13, 20, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-divider: rgba(255, 255, 255, 0.08);
-      --glass-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.18),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.04),
-        0 14px 36px rgba(0, 0, 0, 0.42);
-      --glass-shadow-hover:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 1px rgba(59, 130, 246, 0.12),
-        0 20px 44px rgba(0, 0, 0, 0.58);
-      --orb-1: rgba(59, 130, 246, 0.30);
-      --orb-2: rgba(29, 78, 216, 0.28);
-      --orb-3: rgba(14, 165, 233, 0.22);
-      --orb-4: rgba(59, 130, 246, 0.18);
-      --logo-bg: rgba(255, 255, 255, 0.08);
+    [data-theme="dark"] {
+      --bg: #070b14;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --glass: rgba(15, 23, 42, 0.52);
+      --glass-strong: rgba(15, 23, 42, 0.72);
+      --border: rgba(255, 255, 255, 0.14);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      position: relative;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient Liquid Orbs behind the glass */
-    .ambient-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
+    /* Ambient floating liquid orbs behind glass */
     .orb {
-      position: absolute;
+      position: fixed;
       border-radius: 50%;
       filter: blur(80px);
-      will-change: transform;
-      animation: floatOrb 22s ease-in-out infinite alternate;
+      z-index: -1;
+      opacity: 0.48;
+      pointer-events: none;
     }
-
     .orb-1 {
-      width: 48vw;
-      height: 48vw;
-      max-width: 620px;
-      max-height: 620px;
-      top: -12%;
-      left: -8%;
-      background: var(--orb-1);
-      animation-duration: 24s;
+      width: 420px;
+      height: 420px;
+      background: #2563eb;
+      top: -120px;
+      left: -80px;
+      animation: float 16s ease-in-out infinite alternate;
     }
-
     .orb-2 {
-      width: 42vw;
-      height: 42vw;
-      max-width: 540px;
-      max-height: 540px;
-      top: 18%;
-      right: -10%;
-      background: var(--orb-2);
-      animation-duration: 28s;
-      animation-delay: -6s;
+      width: 360px;
+      height: 360px;
+      background: #1d4ed8;
+      bottom: -80px;
+      right: -60px;
+      animation: float 18s ease-in-out infinite alternate-reverse;
     }
-
-    .orb-3 {
-      width: 46vw;
-      height: 46vw;
-      max-width: 580px;
-      max-height: 580px;
-      bottom: -14%;
-      left: 22%;
-      background: var(--orb-3);
-      animation-duration: 26s;
-      animation-delay: -11s;
-    }
-
-    .orb-4 {
-      width: 30vw;
-      height: 30vw;
-      max-width: 380px;
-      max-height: 380px;
-      top: 52%;
-      left: 60%;
-      background: var(--orb-4);
-      animation-duration: 20s;
-      animation-delay: -4s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(36px, -28px, 0) scale(1.06); }
-      100% { transform: translate3d(-24px, 32px, 0) scale(0.96); }
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    @media (min-width: 640px) {
-      .container { padding: 0 24px; }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
     }
 
     /* Sticky Liquid Glass Header */
-    .glass-header {
+    header {
       position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--glass-header);
+      top: 12px;
+      z-index: 100;
+      max-width: 1240px;
+      margin: 12px auto 0;
+      padding: 12px 18px;
+      border-radius: 24px;
+      background: var(--glass-strong);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 8px 32px rgba(0, 0, 0, 0.06);
-    }
-
-    .header-inner {
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.25);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
-    }
-
-    @media (min-width: 860px) {
-      .header-inner { flex-wrap: nowrap; gap: 20px; }
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
-      flex-shrink: 0;
       text-decoration: none;
       color: inherit;
     }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.92), rgba(29, 78, 216, 0.92));
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        0 8px 20px var(--accent-glow);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-subtle);
-      line-height: 1.2;
-      margin-top: 2px;
-    }
-
-    /* Search Pill */
-    .search-wrap {
-      order: 3;
-      width: 100%;
-    }
-
-    @media (min-width: 860px) {
-      .search-wrap {
-        order: 2;
-        flex: 1;
-        max-width: 520px;
-      }
-    }
-
-    .search-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
+    .brand-logo {
+      width: 42px;
       height: 42px;
-      padding: 0 16px;
-      border-radius: 9999px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-text p {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    .search-pill:focus-within {
-      background: var(--glass-bg-hover);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft), var(--glass-shadow);
-    }
-
-    .search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    .search-input::placeholder {
-      color: var(--text-subtle);
-    }
-
-    .clear-btn {
-      display: none;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: none;
-      border-radius: 9999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .clear-btn.visible { display: inline-flex; }
-
-    /* Header Right Controls */
     .header-actions {
-      order: 2;
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    @media (min-width: 860px) {
-      .header-actions { order: 3; }
-    }
-
-    .glass-pill-btn {
+    .glass-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 9999px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass);
       color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
+      text-decoration: none;
+      font-size: 0.84rem;
       font-weight: 600;
+      border: 1px solid var(--border);
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-
-    .glass-pill-btn:hover {
-      background: var(--glass-bg-hover);
+    .glass-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
       border-color: var(--accent);
     }
-
-    .glass-pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    .glass-pill-btn.active {
+    .glass-btn.primary {
       background: var(--accent);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        0 8px 22px var(--accent-glow);
+      border-color: transparent;
+    }
+    .glass-btn.primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
     }
 
-    .icon-btn {
-      width: 38px;
-      padding: 0;
-      justify-content: center;
-    }
-
-    .count-chip {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 9999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .glass-pill-btn.active .count-chip {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-
-    .total-badge {
-      display: none;
-    }
-    @media (min-width: 640px) {
-      .total-badge { display: inline-flex; }
-    }
-
-    /* Main Content */
     main {
-      flex: 1;
-      padding: 20px 0 64px;
+      max-width: 1240px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
     }
 
-    /* Category Pills Bar */
-    .cat-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 12px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .cat-bar::-webkit-scrollbar { display: none; }
-
-    .cat-pill {
-      height: 36px;
-      padding: 0 14px;
-      font-size: 12px;
-      flex-shrink: 0;
-    }
-
-    /* Filter Toolbar */
-    .toolbar {
+    /* Search & Filter Bar */
+    .controls {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 10px 0 20px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--glass-divider);
+      gap: 14px;
+      margin-bottom: 24px;
     }
-
-    @media (min-width: 700px) {
-      .toolbar {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .price-row {
+    .search-row {
       display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
     }
-
-    .price-pill {
-      height: 32px;
-      padding: 0 13px;
-      font-size: 11.5px;
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
     }
-
-    .results-meta {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .results-meta strong {
+    .search-wrap input {
+      width: 100%;
+      padding: 14px 18px 14px 44px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       color: var(--text);
-      font-weight: 700;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pills-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0 4px;
     }
 
     /* Tools Grid */
-    .tools-grid {
+    .grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    @media (min-width: 580px) {
-      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (min-width: 960px) {
-      .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (min-width: 1260px) {
-      .tools-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-
-    /* iOS 26 Liquid Glass Tool Card */
-    .tool-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      box-shadow: var(--glass-shadow);
-      padding: 16px;
+    .card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 156px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                  background 0.22s ease,
-                  border-color 0.22s ease,
-                  box-shadow 0.22s ease;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.18);
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-
-    .tool-card:hover {
-      transform: translateY(-3px);
-      background: var(--glass-bg-hover);
-      border-color: rgba(59, 130, 246, 0.45);
-      box-shadow: var(--glass-shadow-hover);
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
     }
 
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
-    .card-brand {
+    .tool-id {
       display: flex;
       align-items: center;
       gap: 11px;
       min-width: 0;
-      text-decoration: none;
-      color: inherit;
     }
-
-    .logo-squircle {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: var(--logo-bg);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .tool-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
       overflow: hidden;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
     }
-
-    .logo-squircle img {
+    .tool-logo img {
       width: 26px;
       height: 26px;
       object-fit: contain;
-      border-radius: 6px;
     }
-
-    .logo-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-
-    .card-title-wrap {
-      min-width: 0;
-    }
-
-    .card-title {
-      font-size: 14.5px;
+    .tool-name {
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: color 0.18s ease;
     }
-
-    .card-brand:hover .card-title {
-      color: var(--accent);
-    }
-
-    .card-cat {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-subtle);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .tool-cat {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     .fav-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 11px;
-      border: 1px solid transparent;
       background: transparent;
-      color: var(--text-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: none;
+      color: var(--muted);
       cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
+      padding: 6px;
+      border-radius: 50%;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
-
-    .fav-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .fav-btn.saved {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(59, 130, 246, 0.25);
-    }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.saved { color: #f59e0b; }
 
     .card-desc {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
     }
 
-    .card-bottom {
+    .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 11px;
-      border-top: 1px solid var(--glass-divider);
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
     }
 
-    .pricing-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 9999px;
-      font-size: 10.5px;
+    .badge {
+      font-size: 0.72rem;
       font-weight: 700;
-      flex-shrink: 0;
-      border: 1px solid var(--glass-border);
-      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .badge-free { background: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.28); }
+    .badge-limit { background: rgba(245, 158, 11, 0.14); color: #f59e0b; border-color: rgba(245, 158, 11, 0.28); }
+    .badge-paid { background: rgba(239, 68, 68, 0.14); color: #ef4444; border-color: rgba(239, 68, 68, 0.28); }
+    .badge-os { background: rgba(59, 130, 246, 0.14); color: #3b82f6; border-color: rgba(59, 130, 246, 0.28); }
+
+    .visit-link {
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--accent);
-    }
-
-    .status-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status-free {
-      background: rgba(16, 185, 129, 0.13);
-      color: #059669;
-      border-color: rgba(16, 185, 129, 0.28);
-    }
-    html.dark .status-free { color: #34D399; }
-
-    .status-limit {
-      background: rgba(245, 158, 11, 0.13);
-      color: #D97706;
-      border-color: rgba(245, 158, 11, 0.28);
-    }
-    html.dark .status-limit { color: #FBBF24; }
-
-    .status-paid {
-      background: rgba(100, 116, 139, 0.14);
-      color: #475569;
-      border-color: rgba(100, 116, 139, 0.28);
-    }
-    html.dark .status-paid { color: #CBD5E1; }
-
-    .status-open {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(59, 130, 246, 0.30);
-    }
-
-    .limit-note {
-      font-size: 10.5px;
-      color: var(--text-subtle);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .open-link {
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 11px;
-      border-radius: 9999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(59, 130, 246, 0.22);
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: all 0.18s ease;
     }
+    .visit-link:hover { text-decoration: underline; }
 
-    .open-link:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px var(--accent-glow);
-    }
-
-    /* Pagination */
-    .pagination-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 32px;
-    }
-
-    .pagination-bar.hidden { display: none; }
-
-    .load-btn {
-      height: 44px;
-      padding: 0 24px;
-      font-size: 13px;
-    }
-
-    /* Empty State */
     .empty-state {
-      display: none;
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 64px 20px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      box-shadow: var(--glass-shadow);
+      padding: 60px 20px;
+      color: var(--muted);
     }
-    .empty-state.visible { display: block; }
-    .empty-state h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .empty-state p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
 
-    /* Footer */
     footer {
-      border-top: 1px solid var(--glass-divider);
-      background: var(--glass-header);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      padding: 20px 0;
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
-
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    @media (min-width: 640px) {
-      .footer-inner { flex-direction: row; }
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      z-index: 60;
-      padding: 10px 18px;
-      border-radius: 9999px;
-      background: var(--glass-header);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      color: var(--text);
-      font-size: 12px;
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
       font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
 
-    /* Theme Icons */
-    .sun-icon { display: none; }
-    html.dark .sun-icon { display: block; }
-    html.dark .moon-icon { display: none; }
+    @media (max-width: 640px) {
+      header {
+        top: 6px;
+        margin: 6px 10px 0;
+        padding: 10px 12px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
 
-  <!-- Ambient Liquid Gradient Orbs (visible through glass) -->
-  <div class="ambient-stage" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-  </div>
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-logo">AI</div>
+      <div class="brand-text">
+        <h1>All In One AI Tools</h1>
+        <p>Shahryar Creative Hub</p>
+      </div>
+    </a>
 
-  <div class="app-shell">
-    <!-- Sticky iOS 26 Liquid Glass Header -->
-    <header class="glass-header">
-      <div class="container header-inner">
-        <div class="brand" onclick="resetAll()">
-          <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">All In One AI Tools</div>
-            <div class="brand-sub">Shahryar Creative Hub</div>
-          </div>
-        </div>
+    <div class="header-actions">
+      <a class="glass-btn" href="https://teamlonda38-ux.github.io/portfolio/" target="_blank" rel="noopener noreferrer">
+        Portfolio
+      </a>
+      <a class="glass-btn primary" href="https://github.com/teamlonda38-ux/all-in-one-ai-tools" target="_blank" rel="noopener noreferrer">
+        &#9733; Star on GitHub
+      </a>
+      <button class="glass-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+        Theme
+      </button>
+    </div>
+  </header>
 
+  <main>
+    <section class="controls">
+      <div class="search-row">
         <div class="search-wrap">
-          <div class="search-pill">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-subtle); flex-shrink: 0;">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="searchInput" class="search-input" type="text" placeholder="Search 600+ AI tools, categories, pricing..." oninput="onSearchInput()" />
-            <button id="clearBtn" class="clear-btn" onclick="clearSearch()">Clear</button>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <div class="glass-pill-btn total-badge" style="cursor: default;">
-            <span id="totalBadgeText">600+ Tools</span>
-          </div>
-
-          <button id="savedHeaderBtn" class="glass-pill-btn" onclick="selectCategory('Saved')">
-            <svg id="savedHeaderIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span>Saved</span>
-            <span id="savedCountBadge" class="count-chip">0</span>
-          </button>
-
-          <button class="glass-pill-btn icon-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode">
-            <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Directory -->
-    <main class="container">
-      <!-- Category Pills -->
-      <nav id="catBar" class="cat-bar" aria-label="AI Tool Categories"></nav>
-
-      <!-- Pricing Filters & Live Meta -->
-      <div class="toolbar">
-        <div id="priceRow" class="price-row"></div>
-        <div class="results-meta">
-          <strong id="activeCatLabel">All</strong>
-          <span>&bull;</span>
-          <span id="resultsCount">0 tools</span>
+          <span class="search-icon">&#128269;</span>
+          <input id="searchInput" type="search" placeholder="Search AI tools (e.g. Midjourney, ChatGPT, Kling, Cursor)..." autocomplete="off" />
         </div>
       </div>
 
-      <!-- Cards Grid -->
-      <section id="toolsGrid" class="tools-grid" aria-live="polite"></section>
+      <div class="pills-row" id="categoryPills"></div>
+      <div class="pills-row" id="pricePills"></div>
 
-      <!-- Load More / Show All -->
-      <div id="paginationBar" class="pagination-bar hidden">
-        <button id="loadMoreBtn" class="glass-pill-btn load-btn active" onclick="loadMore()">Load More (+60)</button>
-        <button id="showAllBtn" class="glass-pill-btn load-btn" onclick="showAll()">Show All</button>
+      <div class="stats-bar">
+        <span id="resultsCount">0 tools</span>
+        <span id="savedCount">0 saved</span>
       </div>
+    </section>
 
-      <!-- Empty State -->
-      <div id="emptyState" class="empty-state">
-        <h3>No matching AI tools found</h3>
-        <p>Try a different keyword or reset your category and pricing filters.</p>
-        <button class="glass-pill-btn active" onclick="resetAll()">Reset All Filters</button>
-      </div>
-    </main>
+    <section class="grid" id="toolsGrid"></section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-      <div class="container footer-inner">
-        <strong>All In One AI Tools &mdash; Shahryar Creative Hub</strong>
-        <span id="footerStats">Curated directory of real AI tools</span>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="toast">Saved</div>
+  <footer>
+    Built by <a href="https://teamlonda38-ux.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Shahryar Creative Hub</a> &middot;
+    <a href="https://github.com/teamlonda38-ux/all-in-one-ai-tools" target="_blank" rel="noopener noreferrer">Star this project on GitHub</a>
+  </footer>
 
   <script>
-    // ============================================================
-    // 1. Categories (16 Pills)
-    // ============================================================
-    const CATEGORIES = [
-      'All',
-      'Image',
-      'Video',
-      'Chatbots & LLMs',
-      'Web & App Dev',
-      'Coding & Dev',
-      'Audio & Voice',
-      'Music',
-      'Design & UI',
-      '3D & Animation',
-      'Writing & SEO',
-      'Marketing & Ads',
-      'Productivity & Notes',
-      'Research & Data',
-      'Open Source & Local',
-      'Saved'
+    const TOOLS = [
+      // Writing & Chatbots
+      { name: "ChatGPT", url: "https://chatgpt.com", cat: "Chatbots", price: "Limit", desc: "All-purpose AI assistant for writing, coding, research, and image generation." },
+      { name: "Claude", url: "https://claude.ai", cat: "Chatbots", price: "Limit", desc: "Anthropic AI assistant known for long-context writing, coding, and analysis." },
+      { name: "Gemini", url: "https://gemini.google.com", cat: "Chatbots", price: "Free", desc: "Google's multimodal AI assistant for text, images, code, and research." },
+      { name: "Perplexity", url: "https://www.perplexity.ai", cat: "Research", price: "Limit", desc: "AI answer engine with live web search and cited sources." },
+      { name: "DeepSeek", url: "https://chat.deepseek.com", cat: "Chatbots", price: "Free", desc: "Fast reasoning and coding AI assistant with open-weight models." },
+      { name: "Grok", url: "https://grok.com", cat: "Chatbots", price: "Limit", desc: "xAI conversational assistant with real-time info and image generation." },
+      { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", cat: "Chatbots", price: "Free", desc: "Everyday AI companion integrated with web search and Office apps." },
+      { name: "Poe", url: "https://poe.com", cat: "Chatbots", price: "Limit", desc: "Access dozens of AI models in one unified chat interface." },
+      { name: "Meta AI", url: "https://www.meta.ai", cat: "Chatbots", price: "Free", desc: "Meta's fast assistant powered by Llama models." },
+      { name: "NotebookLM", url: "https://notebooklm.google.com", cat: "Research", price: "Free", desc: "Upload PDFs, docs, and links to chat and generate audio overviews." },
+      { name: "Consensus", url: "https://consensus.app", cat: "Research", price: "Limit", desc: "AI search engine for peer-reviewed scientific research papers." },
+      { name: "Elicit", url: "https://elicit.com", cat: "Research", price: "Limit", desc: "Research assistant that automates literature reviews and paper summaries." },
+
+      // Image Generation
+      { name: "Midjourney", url: "https://www.midjourney.com", cat: "Image", price: "Paid", desc: "Industry-leading artistic and photorealistic AI image generator." },
+      { name: "Leonardo AI", url: "https://leonardo.ai", cat: "Image", price: "Limit", desc: "Creative image suite with daily free tokens and model presets." },
+      { name: "Ideogram", url: "https://ideogram.ai", cat: "Image", price: "Limit", desc: "Image generator renowned for accurate typography and posters." },
+      { name: "Flux / Black Forest Labs", url: "https://blackforestlabs.ai", cat: "Image", price: "Open Source", desc: "High-fidelity open-weight image generation models." },
+      { name: "Recraft", url: "https://www.recraft.ai", cat: "Image", price: "Limit", desc: "Generate vector illustrations, icons, logos, and brand visuals." },
+      { name: "Freepik AI", url: "https://www.freepik.com/ai", cat: "Image", price: "Limit", desc: "All-in-one image generator, upscaler, and design asset hub." },
+      { name: "Adobe Firefly", url: "https://firefly.adobe.com", cat: "Image", price: "Limit", desc: "Commercially safe generative AI for images and text effects." },
+      { name: "Playground AI", url: "https://playground.com", cat: "Image", price: "Limit", desc: "Design-focused AI image creator for graphics, stickers, and social posts." },
+      { name: "Krea AI", url: "https://www.krea.ai", cat: "Image", price: "Limit", desc: "Real-time AI image generation, enhancement, and upscaling." },
+      { name: "Stable Diffusion", url: "https://stability.ai", cat: "Image", price: "Open Source", desc: "Popular open-source image generation ecosystem and models." },
+      { name: "Bing Image Creator", url: "https://www.bing.com/images/create", cat: "Image", price: "Free", desc: "Free AI image generation directly from Microsoft Bing." },
+      { name: "Civitai", url: "https://civitai.com", cat: "Image", price: "Free", desc: "Community hub for open-source image models, LoRAs, and workflows." },
+
+      // Video Generation
+      { name: "Sora", url: "https://sora.com", cat: "Video", price: "Paid", desc: "OpenAI's cinematic text-to-video and image-to-video platform." },
+      { name: "Runway", url: "https://runwayml.com", cat: "Video", price: "Limit", desc: "AI video generation, Gen-3/Gen-4 tools, and creative editing suite." },
+      { name: "Kling AI", url: "https://klingai.com", cat: "Video", price: "Limit", desc: "High-motion text-to-video and image-to-video creator with daily credits." },
+      { name: "Luma Dream Machine", url: "https://lumalabs.ai/dream-machine", cat: "Video", price: "Limit", desc: "Fast, realistic AI video generation from text and images." },
+      { name: "Pika", url: "https://pika.art", cat: "Video", price: "Limit", desc: "Playful AI video generator with effects, lip-sync, and scene edits." },
+      { name: "Haiper", url: "https://haiper.ai", cat: "Video", price: "Limit", desc: "Perceptual AI video generation and repainting platform." },
+      { name: "HeyGen", url: "https://www.heygen.com", cat: "Video", price: "Limit", desc: "AI avatar videos, voice cloning, and video translation." },
+      { name: "CapCut", url: "https://www.capcut.com", cat: "Video", price: "Limit", desc: "Short-form video editor packed with AI captions, effects, and templates." },
+      { name: "Veo / Google Flow", url: "https://labs.google/fx", cat: "Video", price: "Limit", desc: "Google creative studio for AI video and image storytelling." },
+      { name: "InVideo AI", url: "https://invideo.io", cat: "Video", price: "Limit", desc: "Turn text prompts into full YouTube and social videos." },
+      { name: "Synthesia", url: "https://www.synthesia.io", cat: "Video", price: "Paid", desc: "Studio-quality AI avatar videos for training and marketing." },
+
+      // Web & App Dev / Code
+      { name: "Cursor", url: "https://www.cursor.com", cat: "Coding", price: "Limit", desc: "AI-first code editor built for rapid software development." },
+      { name: "GitHub Copilot", url: "https://github.com/features/copilot", cat: "Coding", price: "Limit", desc: "AI pair programmer integrated across VS Code and GitHub." },
+      { name: "Bolt.new", url: "https://bolt.new", cat: "Coding", price: "Limit", desc: "Prompt, run, edit, and deploy full-stack web apps in the browser." },
+      { name: "v0 by Vercel", url: "https://v0.dev", cat: "Coding", price: "Limit", desc: "Generate clean UI components and full React/Next.js apps from text." },
+      { name: "Lovable", url: "https://lovable.dev", cat: "Coding", price: "Limit", desc: "Build and ship full-stack web applications with natural language." },
+      { name: "Replit", url: "https://replit.com", cat: "Coding", price: "Limit", desc: "Cloud IDE with AI Agent to build, host, and share apps instantly." },
+      { name: "Windsurf", url: "https://windsurf.com", cat: "Coding", price: "Limit", desc: "Agentic AI code editor designed for deep codebase understanding." },
+      { name: "Hugging Face", url: "https://huggingface.co", cat: "Open Source", price: "Open Source", desc: "Largest platform for open-source AI models, datasets, and demos." },
+      { name: "Ollama", url: "https://ollama.com", cat: "Open Source", price: "Open Source", desc: "Run open-source LLMs locally on your computer for free." },
+      { name: "LM Studio", url: "https://lmstudio.ai", cat: "Open Source", price: "Free", desc: "Desktop app to discover, download, and run local LLMs privately." },
+
+      // Audio & Voice
+      { name: "ElevenLabs", url: "https://elevenlabs.io", cat: "Audio", price: "Limit", desc: "Lifelike AI voice generation, cloning, and sound effects." },
+      { name: "Suno", url: "https://suno.com", cat: "Audio", price: "Limit", desc: "Generate full songs with vocals and instruments from a prompt." },
+      { name: "Udio", url: "https://www.udio.com", cat: "Audio", price: "Limit", desc: "AI music creator for studio-style tracks and vocals." },
+      { name: "Whisper", url: "https://github.com/openai/whisper", cat: "Audio", price: "Open Source", desc: "Open-source speech-to-text transcription in multiple languages." },
+      { name: "Adobe Podcast", url: "https://podcast.adobe.com", cat: "Audio", price: "Limit", desc: "Enhance voice recordings to sound like a studio microphone." },
+
+      // Design & Marketing
+      { name: "Canva", url: "https://www.canva.com", cat: "Design", price: "Limit", desc: "Drag-and-drop graphic design platform with Magic Studio AI tools." },
+      { name: "Figma", url: "https://www.figma.com", cat: "Design", price: "Limit", desc: "Collaborative UI/UX design tool with built-in AI features." },
+      { name: "Photoroom", url: "https://www.photoroom.com", cat: "Design", price: "Limit", desc: "AI background remover and studio product photo editor." },
+      { name: "Remove.bg", url: "https://www.remove.bg", cat: "Design", price: "Limit", desc: "Instant one-click AI image background removal." },
+      { name: "Gamma", url: "https://gamma.app", cat: "Productivity", price: "Limit", desc: "Generate polished presentations, docs, and webpages in seconds." },
+      { name: "Notion AI", url: "https://www.notion.so/product/ai", cat: "Productivity", price: "Limit", desc: "Workspace AI for notes, wikis, summaries, and project tracking." },
+      { name: "Zapier", url: "https://zapier.com", cat: "Productivity", price: "Limit", desc: "Connect apps and automate workflows with AI agents." },
+      { name: "n8n", url: "https://n8n.io", cat: "Open Source", price: "Open Source", desc: "Fair-code workflow automation tool with native AI nodes." },
+      { name: "Meshy", url: "https://www.meshy.ai", cat: "3D", price: "Limit", desc: "Generate textured 3D models from text or images in minutes." },
+      { name: "Spline AI", url: "https://spline.design", cat: "3D", price: "Limit", desc: "Interactive 3D web design tool with AI generation features." }
     ];
 
-    const PRICING_FILTERS = ['All Pricing', 'Free', 'Limit', 'Paid', 'Open Source'];
+    const CATEGORIES = ["All", "Saved", "Chatbots", "Image", "Video", "Coding", "Audio", "Design", "Research", "Productivity", "3D", "Open Source"];
+    const PRICES = ["All", "Free", "Limit", "Paid", "Open Source"];
 
-    // ============================================================
-    // 2. Massive Curated Database (600+ Real Unique AI Tools)
-    // Tuple: [name, domainOrUrl, category, pricing, limitNote, desc]
-    // ============================================================
-    const RAW_TOOLS = [
-      // --- Chatbots & LLMs (45) ---
-      ['ChatGPT', 'chatgpt.com', 'Chatbots & LLMs', 'Limit', 'Free daily limit', 'OpenAI flagship assistant for chat, reasoning, coding, and voice.'],
-      ['Claude', 'claude.ai', 'Chatbots & LLMs', 'Limit', 'Free msg limit', 'Anthropic AI known for natural writing, analysis, and coding.'],
-      ['Gemini', 'gemini.google.com', 'Chatbots & LLMs', 'Free', 'Free tier', 'Google multimodal AI assistant integrated with Workspace.'],
-      ['Perplexity', 'perplexity.ai', 'Chatbots & LLMs', 'Limit', 'Free search', 'AI answer engine with real-time web citations and research.'],
-      ['DeepSeek', 'chat.deepseek.com', 'Chatbots & LLMs', 'Open Source', 'Free web & weights', 'High-performance reasoning and coding AI assistant.'],
-      ['Grok', 'grok.com', 'Chatbots & LLMs', 'Limit', 'Free rate limit', 'Real-time AI assistant with live web and X search.'],
-      ['Meta AI', 'meta.ai', 'Chatbots & LLMs', 'Free', 'Free access', 'Llama-powered assistant with built-in image creation.'],
-      ['Microsoft Copilot', 'copilot.microsoft.com', 'Chatbots & LLMs', 'Free', 'Free tier', 'Everyday AI companion powered by GPT and Bing search.'],
-      ['Le Chat', 'chat.mistral.ai', 'Chatbots & LLMs', 'Free', 'Free web app', 'Fast European AI assistant by Mistral with web search.'],
-      ['Qwen Chat', 'chat.qwen.ai', 'Chatbots & LLMs', 'Open Source', 'Free web & models', 'Multilingual reasoning and coding AI by Alibaba.'],
-      ['Kimi', 'kimi.ai', 'Chatbots & LLMs', 'Free', 'Free long-context', 'Long-context AI assistant by Moonshot AI for documents.'],
-      ['Poe', 'poe.com', 'Chatbots & LLMs', 'Limit', 'Daily points', 'Unified hub to chat with dozens of top AI models.'],
-      ['Pi', 'pi.ai', 'Chatbots & LLMs', 'Free', 'Free access', 'Supportive, conversational personal AI companion.'],
-      ['Character.ai', 'character.ai', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Create and chat with custom AI personas and worlds.'],
-      ['You.com', 'you.com', 'Chatbots & LLMs', 'Limit', 'Free queries', 'Customizable AI search and multi-model assistant.'],
-      ['HuggingChat', 'huggingface.co/chat', 'Chatbots & LLMs', 'Open Source', '100% free', 'Open-source chat interface hosting community LLMs.'],
-      ['Duck.ai', 'duck.ai', 'Chatbots & LLMs', 'Free', 'Private & free', 'Anonymous, privacy-first chat with leading AI models.'],
-      ['Phind', 'phind.com', 'Chatbots & LLMs', 'Limit', 'Free searches', 'AI answer engine tuned specifically for developers.'],
-      ['OpenRouter', 'openrouter.ai', 'Chatbots & LLMs', 'Limit', 'Free models', 'Unified API gateway to hundreds of AI models.'],
-      ['GroqCloud', 'console.groq.com', 'Chatbots & LLMs', 'Limit', 'Free API tier', 'Ultra-fast LLM inference powered by custom LPU chips.'],
-      ['Together AI', 'together.ai', 'Chatbots & LLMs', 'Paid', 'API credits', 'Fast cloud inference and fine-tuning for open models.'],
-      ['Fireworks AI', 'fireworks.ai', 'Chatbots & LLMs', 'Paid', 'Pay-as-you-go', 'Low-latency production inference for generative AI.'],
-      ['Cohere Coral', 'coral.cohere.com', 'Chatbots & LLMs', 'Limit', 'Free playground', 'Enterprise-focused Command AI assistant and RAG chat.'],
-      ['Inflection AI', 'inflection.ai', 'Chatbots & LLMs', 'Free', 'Web access', 'Personal intelligence studio behind Pi assistant.'],
-      ['Reka', 'reka.ai', 'Chatbots & LLMs', 'Limit', 'Free trial', 'Multimodal AI models across text, image, and video.'],
-      ['Chai', 'chai-research.com', 'Chatbots & LLMs', 'Limit', 'Free daily chats', 'Mobile-first social AI chat and character platform.'],
-      ['JanitorAI', 'janitorai.com', 'Chatbots & LLMs', 'Free', 'Free web app', 'Community character chat supporting custom APIs.'],
-      ['Replika', 'replika.com', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Personal AI friend and reflective chat companion.'],
-      ['Kindroid', 'kindroid.ai', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Memory-rich AI companion with voice and selfies.'],
-      ['Nomi', 'nomi.ai', 'Chatbots & LLMs', 'Limit', 'Free messages', 'Persistent-memory AI companion for daily conversation.'],
-      ['CrushOn', 'crushon.ai', 'Chatbots & LLMs', 'Limit', 'Free monthly', 'Unfiltered AI character chat and roleplay platform.'],
-      ['Venice.ai', 'venice.ai', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Private, uncensored open-source AI chat and images.'],
-      ['LMSYS Arena', 'lmarena.ai', 'Chatbots & LLMs', 'Free', '100% free', 'Blind side-by-side benchmarking arena for top LLMs.'],
-      ['NotebookLM', 'notebooklm.google', 'Chatbots & LLMs', 'Free', 'Free Google acct', 'AI research notebook that turns sources into podcasts.'],
-      ['Google AI Studio', 'aistudio.google.com', 'Chatbots & LLMs', 'Limit', 'Free API tier', 'Prototype and test Gemini models directly in browser.'],
-      ['Anthropic Console', 'console.anthropic.com', 'Chatbots & LLMs', 'Paid', 'Pay-as-you-go', 'Developer workbench and API console for Claude models.'],
-      ['OpenAI Playground', 'platform.openai.com', 'Chatbots & LLMs', 'Paid', 'Pay-as-you-go', 'Test GPT, reasoning, audio, and vision APIs directly.'],
-      ['DeepInfra', 'deepinfra.com', 'Chatbots & LLMs', 'Paid', 'Pay-per-token', 'Scalable cloud inference for open-weight LLMs.'],
-      ['Cerebras', 'cerebras.ai', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Record-breaking wafer-scale LLM inference speed.'],
-      ['SambaNova', 'cloud.sambanova.ai', 'Chatbots & LLMs', 'Limit', 'Free API tier', 'Fast enterprise inference cloud for open models.'],
-      ['Zhipu GLM', 'chatglm.cn', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Multilingual reasoning and coding AI by Zhipu AI.'],
-      ['Yi Chat', 'yi.01.ai', 'Chatbots & LLMs', 'Open Source', 'Open weights', 'High-efficiency LLMs built by 01.AI.'],
-      ['Doubao', 'doubao.com', 'Chatbots & LLMs', 'Free', 'Free app', 'Fast everyday AI assistant developed by ByteDance.'],
-      ['Baidu Ernie', 'yiyan.baidu.com', 'Chatbots & LLMs', 'Limit', 'Free tier', 'Chinese and English knowledge-enhanced AI chatbot.'],
-      ['Tencent Yuanbao', 'yuanbao.tencent.com', 'Chatbots & LLMs', 'Free', 'Free access', 'AI assistant powered by Tencent Hunyuan models.'],
+    let activeCat = "All";
+    let activePrice = "All";
+    let searchQuery = "";
+    let savedTools = JSON.parse(localStorage.getItem("sch_saved_tools") || "[]");
 
-      // --- Image Generation & Editing (75) ---
-      ['Midjourney', 'midjourney.com', 'Image', 'Paid', 'Subscription', 'Industry-leading artistic and photorealistic image generator.'],
-      ['Flux', 'blackforestlabs.ai', 'Image', 'Open Source', 'Open weights', 'Next-gen photorealistic image model by Black Forest Labs.'],
-      ['Ideogram', 'ideogram.ai', 'Image', 'Limit', 'Daily credits', 'AI image generator famous for crisp text and posters.'],
-      ['Leonardo AI', 'leonardo.ai', 'Image', 'Limit', '150 daily tokens', 'Creative AI art studio with fine-tuned models and upscaling.'],
-      ['Adobe Firefly', 'firefly.adobe.com', 'Image', 'Limit', '25 credits/mo', 'Commercially safe generative AI integrated into Adobe apps.'],
-      ['Google Whisk', 'labs.google/fx/tools/whisk', 'Image', 'Free', 'Google Labs', 'Remix subject, scene, and style images visually with AI.'],
-      ['Google ImageFX', 'labs.google/fx/tools/image-fx', 'Image', 'Free', 'Google Labs', 'High-quality Imagen text-to-image playground by Google.'],
-      ['Recraft', 'recraft.ai', 'Image', 'Limit', '50 daily credits', 'Generate editable SVG vectors, icons, and brand art.'],
-      ['Playground AI', 'playground.com', 'Image', 'Limit', 'Daily quota', 'Design graphics, stickers, and social visuals with AI.'],
-      ['NightCafe', 'creator.nightcafe.studio', 'Image', 'Limit', '5 daily credits', 'Multi-model AI art generator with daily challenges.'],
-      ['SeaArt', 'seaart.ai', 'Image', 'Limit', 'Daily stamina', 'Community AI art studio with LoRA and ControlNet tools.'],
-      ['Tensor.Art', 'tensor.art', 'Image', 'Limit', 'Daily credits', 'Free model hosting and online image generation hub.'],
-      ['Civitai', 'civitai.com', 'Image', 'Open Source', 'Open hub', 'Largest open community for Flux and Stable Diffusion models.'],
-      ['Lexica', 'lexica.art', 'Image', 'Limit', 'Free tier', 'Search engine and generator for high-aesthetic AI art.'],
-      ['Krea AI', 'krea.ai', 'Image', 'Limit', 'Daily limit', 'Real-time AI canvas, enhancer, and creative upscaler.'],
-      ['Magnific AI', 'magnific.ai', 'Image', 'Paid', 'Subscription', 'Hallucinative high-detail AI image upscaler and enhancer.'],
-      ['Freepik Pikaso', 'freepik.com/ai/image-generator', 'Image', 'Limit', 'Daily free', 'Real-time sketch-to-image and stock asset AI generator.'],
-      ['Canva Magic Media', 'canva.com', 'Image', 'Limit', 'Free + Pro', 'Generate photos and illustrations directly inside Canva.'],
-      ['Bing Image Creator', 'bing.com/images/create', 'Image', 'Free', 'Free boosts', 'Microsoft image generator powered by OpenAI models.'],
-      ['Microsoft Designer', 'designer.microsoft.com', 'Image', 'Free', 'Free tier', 'Create social graphics, invites, and AI art quickly.'],
-      ['DreamStudio', 'dreamstudio.ai', 'Image', 'Limit', 'Starter credits', 'Official web studio for Stability AI image models.'],
-      ['Stability AI', 'stability.ai', 'Image', 'Open Source', 'Open models', 'Creators of Stable Diffusion open image ecosystem.'],
-      ['Clipdrop', 'clipdrop.co', 'Image', 'Limit', 'Free tools', 'AI cleanup, relighting, uncrop, and background removal.'],
-      ['Remove.bg', 'remove.bg', 'Image', 'Limit', 'Free preview', 'One-click automatic background removal for photos.'],
-      ['Photoroom', 'photoroom.com', 'Image', 'Limit', 'Free tier', 'AI product photography and studio background generator.'],
-      ['Flair.ai', 'flair.ai', 'Image', 'Limit', 'Free tier', 'Drag-and-drop AI design tool for branded product shots.'],
-      ['Pebblely', 'pebblely.com', 'Image', 'Limit', '40 images/mo', 'Turn plain product photos into lifestyle marketing scenes.'],
-      ['Mokker', 'mokker.ai', 'Image', 'Limit', 'Free trial', 'Automated AI background replacement for e-commerce.'],
-      ['Booth.ai', 'booth.ai', 'Image', 'Paid', 'Subscription', 'Pro-quality lifestyle product photography with AI.'],
-      ['Pixelcut', 'pixelcut.ai', 'Image', 'Limit', 'Free tools', 'Mobile-friendly AI photo editor for online sellers.'],
-      ['SnapEdit', 'snapedit.app', 'Image', 'Limit', 'Free tier', 'Remove unwanted objects, people, and text effortlessly.'],
-      ['Cleanup.pictures', 'cleanup.pictures', 'Image', 'Limit', 'Free SD', 'Erase blemishes, objects, and clutter from any photo.'],
-      ['Magic Eraser', 'magiceraser.org', 'Image', 'Free', 'Free web app', 'Quick browser tool to erase unwanted image elements.'],
-      ['Upscayl', 'upscayl.org', 'Image', 'Open Source', '100% free', 'Free open-source desktop AI image upscaler.'],
-      ['Gigapixel AI', 'topazlabs.com/gigapixel', 'Image', 'Paid', 'One-time', 'Desktop AI photo enlarger for crisp print resolution.'],
-      ['Topaz Photo AI', 'topazlabs.com/topaz-photo-ai', 'Image', 'Paid', 'One-time', 'All-in-one denoise, sharpen, and face recovery software.'],
-      ['HitPaw Photo', 'hitpaw.com', 'Image', 'Limit', 'Free preview', 'AI photo enhancer, colorizer, and object remover.'],
-      ['LetsEnhance', 'letsenhance.io', 'Image', 'Limit', '10 free credits', 'Online AI image upscaling and resolution enhancer.'],
-      ['VanceAI', 'vanceai.com', 'Image', 'Limit', 'Trial credits', 'Photo restoration, denoising, sharpening, and upscaling.'],
-      ['Bigjpg', 'bigjpg.com', 'Image', 'Limit', '20 free/mo', 'AI image enlarger tuned for anime, art, and photos.'],
-      ['Waifu2x', 'waifu2x.udp.jp', 'Image', 'Open Source', '100% free', 'Open-source super-resolution for anime and artwork.'],
-      ['Remini', 'remini.ai', 'Image', 'Limit', 'Ad-supported', 'Restore blurry and old portrait photos into HD.'],
-      ['GFPGAN', 'github.com/TencentARC/GFPGAN', 'Image', 'Open Source', '100% free', 'Open-source practical algorithm for face restoration.'],
-      ['Replicate', 'replicate.com', 'Image', 'Paid', 'Pay-per-run', 'Run thousands of open-source image models in the cloud.'],
-      ['Fal.ai', 'fal.ai', 'Image', 'Paid', 'Pay-per-use', 'Blazing-fast inference cloud for Flux and video models.'],
-      ['LiblibAI', 'liblib.art', 'Image', 'Limit', 'Daily credits', 'Massive model sharing and online generation platform.'],
-      ['Shakker', 'shakker.ai', 'Image', 'Limit', 'Daily credits', 'AI image generator and collaborative LoRA model hub.'],
-      ['Artbreeder', 'artbreeder.com', 'Image', 'Limit', 'Monthly credits', 'Mix, blend, and evolve AI portraits and landscapes.'],
-      ['Craiyon', 'craiyon.com', 'Image', 'Free', 'Ad-supported', 'Simple free text-to-image generator for quick ideas.'],
-      ['StarryAI', 'starryai.com', 'Image', 'Limit', '5 daily credits', 'Mobile and web AI art generator with style control.'],
-      ['Wombo Dream', 'dream.ai', 'Image', 'Limit', 'Free tier', 'Fast stylized artwork generation from simple prompts.'],
-      ['DeepAI', 'deepai.org', 'Image', 'Limit', 'Free tier', 'Suite of simple AI image generators and editors.'],
-      ['OpenArt', 'openart.ai', 'Image', 'Limit', 'Free credits', 'Discover, train, and generate with custom AI art models.'],
-      ['PromptHero', 'prompthero.com', 'Image', 'Free', 'Free library', 'Search engine for top Midjourney, Flux, and SD prompts.'],
-      ['Mage.space', 'mage.space', 'Image', 'Limit', 'Free basic', 'Unlimited basic Stable Diffusion and Flux image gen.'],
-      ['Dezgo', 'dezgo.com', 'Image', 'Free', 'Free tier', 'No-frills web interface for fast Stable Diffusion images.'],
-      ['Perchance', 'perchance.org/ai-text-to-image-generator', 'Image', 'Free', 'Unlimited free', 'Free browser-based text-to-image generator without signup.'],
-      ['Unstability', 'unstability.ai', 'Image', 'Limit', 'Free tier', 'Fast image generator with flexible creative controls.'],
-      ['Getimg.ai', 'getimg.ai', 'Image', 'Limit', '100 imgs/mo', 'Generate, edit, expand, and train custom image models.'],
-      ['Stockimg.ai', 'stockimg.ai', 'Image', 'Limit', 'Starter credit', 'Create stock photos, posters, wallpapers, and book covers.'],
-      ['Generated Photos', 'generated.photos', 'Image', 'Limit', 'Free samples', 'Database of unique AI-generated human portraits.'],
-      ['This Person Does Not Exist', 'thispersondoesnotexist.com', 'Image', 'Free', '100% free', 'Instant random photorealistic face generator.'],
-      ['Lensa', 'prisma-ai.com/lensa', 'Image', 'Paid', 'App purchase', 'Popular mobile AI avatar and portrait retouching app.'],
-      ['Facetune', 'facetuneapp.com', 'Image', 'Limit', 'Free + Pro', 'AI selfie editor for lighting, retouching, and styles.'],
-      ['Picsart AI', 'picsart.com', 'Image', 'Limit', 'Free tier', 'Full creative suite with AI image gen and stickers.'],
-      ['Fotor AI', 'fotor.com', 'Image', 'Limit', 'Free credits', 'Online photo editor with AI generator and upscaler.'],
-      ['BeFunky', 'befunky.com', 'Image', 'Limit', 'Free basic', 'Easy photo editor with AI cartoonizer and enhancer.'],
-      ['Luminar Neo', 'skylum.com/luminar', 'Image', 'Paid', 'One-time / sub', 'Desktop photo editor with AI sky replacement & relight.'],
-      ['Evoto', 'evoto.ai', 'Image', 'Paid', 'Credit packs', 'Pro batch AI portrait retouching for photographers.'],
-      ['Retouch4me', 'retouch4me.com', 'Image', 'Paid', 'One-time', 'AI plugins for natural skin, dodge & burn retouching.'],
-      ['Cutout.pro', 'cutout.pro', 'Image', 'Limit', 'Free credits', 'Background removal, passport maker, and photo enhancer.'],
-      ['Bria AI', 'bria.ai', 'Image', 'Paid', 'Enterprise', 'Licensed, copyright-safe visual generative AI API.'],
-      ['Astria', 'astria.ai', 'Image', 'Paid', 'Per-tune', 'Fine-tune custom AI image models for products & brands.'],
-      ['Scenario', 'scenario.com', 'Image', 'Limit', 'Free starter', 'Consistent AI-generated assets for games and studios.'],
-      ['Layer.ai', 'layer.ai', 'Image', 'Paid', 'Studio plans', 'AI art pipeline tailored for game development teams.'],
+    const grid = document.getElementById("toolsGrid");
+    const catPills = document.getElementById("categoryPills");
+    const pricePills = document.getElementById("pricePills");
+    const searchInput = document.getElementById("searchInput");
+    const resultsCount = document.getElementById("resultsCount");
+    const savedCount = document.getElementById("savedCount");
+    const themeToggle = document.getElementById("themeToggle");
 
-      // --- Video Generation & Editing (65) ---
-      ['Sora', 'sora.com', 'Video', 'Paid', 'ChatGPT Plus/Pro', 'Cinematic text-to-video creation platform by OpenAI.'],
-      ['Veo', 'deepmind.google/models/veo', 'Video', 'Limit', 'Via Gemini/Labs', 'High-definition AI video generation by Google DeepMind.'],
-      ['Runway', 'runwayml.com', 'Video', 'Limit', '125 credits', 'Pro AI video suite with Gen-3 Alpha and camera control.'],
-      ['Kling AI', 'klingai.com', 'Video', 'Limit', 'Daily credits', 'Smooth physics-driven HD video generation by Kuaishou.'],
-      ['Luma Dream Machine', 'lumalabs.ai/dream-machine', 'Video', 'Limit', 'Free monthly', 'Fast, realistic AI video from text prompts and keyframes.'],
-      ['Hailuo AI', 'hailuoai.video', 'Video', 'Limit', 'Daily credits', 'Expressive AI video generation powered by MiniMax.'],
-      ['Pika', 'pika.art', 'Video', 'Limit', 'Monthly credits', 'Creative text-to-video and image-to-video studio.'],
-      ['Haiper', 'haiper.ai', 'Video', 'Limit', 'Daily gens', 'Perceptual AI video generation and repainting tool.'],
-      ['Vidu', 'vidu.com', 'Video', 'Limit', 'Monthly credits', 'High-consistency AI video generator for storytelling.'],
-      ['PixVerse', 'pixverse.ai', 'Video', 'Limit', 'Daily credits', 'Fast creative video generator with templates and effects.'],
-      ['Seedance', 'seed.bytedance.com', 'Video', 'Limit', 'Via Dreamina', 'Expressive motion video model by ByteDance Seed.'],
-      ['Wan AI', 'wan.video', 'Video', 'Open Source', 'Open weights', 'High-quality open-source video generation by Alibaba.'],
-      ['Hunyuan Video', 'hunyuan.tencent.com', 'Video', 'Open Source', 'Open weights', 'Large open-source foundation video model by Tencent.'],
-      ['CogVideoX', 'github.com/THUDM/CogVideo', 'Video', 'Open Source', '100% free', 'Open-source text-to-video diffusion transformer model.'],
-      ['Mochi', 'genmo.ai', 'Video', 'Open Source', 'Open weights', 'Open-source video model with fluid motion by Genmo.'],
-      ['LTX Studio', 'ltx.studio', 'Video', 'Limit', 'Free tier', 'End-to-end AI filmmaking storyboard and video studio.'],
-      ['Hedra', 'hedra.com', 'Video', 'Limit', 'Free tier', 'Talking and singing character AI video generation.'],
-      ['LivePortrait', 'github.com/KwaiVGI/LivePortrait', 'Video', 'Open Source', '100% free', 'Open-source portrait animation with expression transfer.'],
-      ['HeyGen', 'heygen.com', 'Video', 'Limit', '3 free/mo', 'Lifelike AI avatars, talking heads, and video dubbing.'],
-      ['Synthesia', 'synthesia.io', 'Video', 'Paid', 'Subscription', 'Enterprise AI video creator for training and explainers.'],
-      ['D-ID', 'd-id.com', 'Video', 'Limit', 'Trial credits', 'Animate any portrait into a speaking AI presenter.'],
-      ['Colossyan', 'colossyan.com', 'Video', 'Paid', 'Trial only', 'AI avatar videos built for workplace learning teams.'],
-      ['Elai.io', 'elai.io', 'Video', 'Limit', '1 min free', 'Convert text scripts and slides into presenter videos.'],
-      ['Hour One', 'hourone.ai', 'Video', 'Paid', 'Trial only', 'Studio-grade virtual human presenters for business.'],
-      ['Tavus', 'tavus.io', 'Video', 'Limit', 'Free tier', 'Personalized AI video clones and conversational avatars.'],
-      ['Creatify', 'creatify.ai', 'Video', 'Limit', '10 credits', 'Generate short UGC video ads directly from product URLs.'],
-      ['Arcads', 'arcads.ai', 'Video', 'Paid', 'Subscription', 'AI actors designed for high-converting ad creatives.'],
-      ['MakeUGC', 'makeugc.ai', 'Video', 'Paid', 'Subscription', 'Create realistic UGC-style talking videos with AI.'],
-      ['Akool', 'akool.com', 'Video', 'Limit', 'Free credits', 'Face swap, talking avatar, and video translation suite.'],
-      ['DeepSwap', 'deepswap.ai', 'Video', 'Paid', 'Credit packs', 'Fast online AI face swap for videos and photos.'],
-      ['Reface', 'reface.ai', 'Video', 'Limit', 'Free tier', 'Mobile app for playful AI face swaps and avatars.'],
-      ['FaceSwap', 'faceswap.dev', 'Video', 'Open Source', '100% free', 'Open-source deep learning face swapping software.'],
-      ['Kapwing', 'kapwing.com', 'Video', 'Limit', 'Watermarked', 'Browser video editor with AI subtitles and smart cut.'],
-      ['Descript', 'descript.com', 'Video', 'Limit', '1 hr/mo free', 'Edit video and podcasts just like editing a text doc.'],
-      ['OpusClip', 'opus.pro', 'Video', 'Limit', '60 mins/mo', 'Turn long videos into viral vertical shorts automatically.'],
-      ['Vizard', 'vizard.ai', 'Video', 'Limit', 'Free tier', 'AI video clipping tool for podcasts and YouTube shorts.'],
-      ['Klap', 'klap.app', 'Video', 'Paid', 'Free preview', 'Extract engaging TikToks and Reels from YouTube links.'],
-      ['Munch', 'getmunch.com', 'Video', 'Paid', 'Subscription', 'AI video repurposing guided by social trend analytics.'],
-      ['Submagic', 'submagic.co', 'Video', 'Limit', '3 free vids', 'Animated AI captions, B-roll, and hooks for short video.'],
-      ['Captions', 'captions.ai', 'Video', 'Paid', 'Free trial', 'Creator studio for AI eye contact, captions, and dubbing.'],
-      ['VEED.io', 'veed.io', 'Video', 'Limit', 'Free tier', 'Online video editor with auto-subtitles and AI avatars.'],
-      ['InVideo AI', 'invideo.io', 'Video', 'Limit', 'Free tier', 'Generate complete narrated videos from a single prompt.'],
-      ['Fliki', 'fliki.ai', 'Video', 'Limit', '5 mins/mo', 'Turn blog posts and scripts into voiced AI videos.'],
-      ['Pictory', 'pictory.ai', 'Video', 'Paid', 'Trial only', 'Automatically create branded videos from long-form text.'],
-      ['Lumen5', 'lumen5.com', 'Video', 'Limit', 'Free tier', 'Drag-and-drop AI video maker for social storytelling.'],
-      ['Steve.AI', 'steve.ai', 'Video', 'Limit', 'Free exports', 'Create animated and live-action explainer videos fast.'],
-      ['Videogen', 'videogen.io', 'Video', 'Limit', 'Free trial', 'Fast automated video creation for faceless channels.'],
-      ['Zebracat', 'zebracat.ai', 'Video', 'Limit', 'Free tier', 'Turn scripts and audio into stylized marketing videos.'],
-      ['Syllaby', 'syllaby.io', 'Video', 'Paid', '7-day trial', 'Plan scripts and generate faceless videos with AI.'],
-      ['CapCut', 'capcut.com', 'Video', 'Limit', 'Free + Pro', 'Popular editor with AI captions, templates, and effects.'],
-      ['Topaz Video AI', 'topazlabs.com/topaz-video-ai', 'Video', 'Paid', 'One-time', 'Pro desktop AI video upscaling and frame interpolation.'],
-      ['DaVinci Resolve AI', 'blackmagicdesign.com/products/davinciresolve', 'Video', 'Limit', 'Free + Studio', 'Hollywood-grade editor with Neural Engine AI tools.'],
-      ['Wonder Studio', 'wonderdynamics.com', 'Video', 'Paid', 'Subscription', 'Animate, light, and composite CG characters into footage.'],
-      ['Kaiber', 'kaiber.ai', 'Video', 'Paid', 'Credit plans', 'Audio-reactive AI music videos and stylized animation.'],
-      ['Deforum', 'deforum.art', 'Video', 'Open Source', '100% free', 'Open-source animation toolkit for Stable Diffusion video.'],
-      ['EbSynth', 'ebsynth.com', 'Video', 'Free', 'Free beta', 'Transfer painted styles consistently across video frames.'],
-      ['Sync Labs', 'synclabs.so', 'Video', 'Limit', 'Free tier', 'High-accuracy AI lip-syncing for any video and audio.'],
-      ['LipSync', 'lipsync.video', 'Video', 'Limit', 'Free trial', 'Browser tool to match video lip movements to new audio.'],
-      ['Rask AI', 'rask.ai', 'Video', 'Paid', 'Free trial', 'Translate and dub videos into 130+ languages with AI.'],
-      ['Dubverse', 'dubverse.ai', 'Video', 'Limit', 'Free credits', 'AI video dubbing, subtitling, and text-to-speech suite.'],
-      ['Papercup', 'papercup.com', 'Video', 'Paid', 'Enterprise', 'Enterprise AI video localization with human QC.'],
-      ['Wavel', 'wavel.ai', 'Video', 'Limit', 'Free credits', 'Fast AI voiceover, translation, and subtitle generator.'],
-      ['Filmora AI', 'filmora.wondershare.com', 'Video', 'Limit', 'Free trial', 'Easy video editor with AI copilot and smart masking.'],
-      ['Powtoon', 'powtoon.com', 'Video', 'Limit', 'Free tier', 'Create animated business presentations and explainers.'],
-      ['Animaker', 'animaker.com', 'Video', 'Limit', 'Free tier', 'DIY AI animation and character video making platform.'],
-
-      // --- Web & App Dev (50) ---
-      ['Bolt.new', 'bolt.new', 'Web & App Dev', 'Limit', 'Daily tokens', 'Prompt, run, edit, and deploy full-stack apps in browser.'],
-      ['Lovable', 'lovable.dev', 'Web & App Dev', 'Limit', '5 msgs/day', 'Build production full-stack web apps rapidly with AI.'],
-      ['v0', 'v0.dev', 'Web & App Dev', 'Limit', 'Free credits', 'Generate React and Tailwind UIs directly from prompts.'],
-      ['Replit Agent', 'replit.com', 'Web & App Dev', 'Limit', 'Free tier', 'Autonomous AI software builder with instant deployment.'],
-      ['Firebase Studio', 'studio.firebase.google.com', 'Web & App Dev', 'Limit', 'Free tier', 'Cloud-based full-stack AI app workspace by Google.'],
-      ['Create.xyz', 'create.xyz', 'Web & App Dev', 'Limit', 'Free tier', 'Turn plain English prompts into live apps and sites.'],
-      ['Websim', 'websim.ai', 'Web & App Dev', 'Free', 'Free web app', 'Interactive AI simulation builder for web experiments.'],
-      ['Same.new', 'same.new', 'Web & App Dev', 'Limit', 'Free credits', 'Clone and remix modern web UIs instantly with AI.'],
-      ['Softgen', 'softgen.ai', 'Web & App Dev', 'Paid', 'Subscription', 'Full-stack AI web app builder with auth and databases.'],
-      ['Tempo Labs', 'tempolabs.ai', 'Web & App Dev', 'Limit', 'Free tier', 'Visual React editor supercharged with AI code generation.'],
-      ['Marblism', 'marblism.com', 'Web & App Dev', 'Paid', 'Subscription', 'Launch complete SaaS apps from prompts in minutes.'],
-      ['Builder.io', 'builder.io', 'Web & App Dev', 'Limit', 'Free tier', 'Visual development platform with Figma-to-code AI.'],
-      ['Framer AI', 'framer.com', 'Web & App Dev', 'Limit', 'Free hobby', 'Design and publish responsive websites quickly with AI.'],
-      ['Webflow AI', 'webflow.com', 'Web & App Dev', 'Limit', 'Free starter', 'Pro visual web builder with AI layout and copy tools.'],
-      ['Wix Studio AI', 'wix.com/studio', 'Web & App Dev', 'Limit', 'Free tier', 'Agency web platform with conversational AI builders.'],
-      ['Durable', 'durable.co', 'Web & App Dev', 'Paid', 'Free preview', 'Generate a complete small business website in seconds.'],
-      ['10Web', '10web.io', 'Web & App Dev', 'Paid', 'Trial only', 'AI-powered WordPress website builder and fast hosting.'],
-      ['Relume', 'relume.io', 'Web & App Dev', 'Limit', '1 free project', 'Generate sitemaps and wireframes for websites fast.'],
-      ['TeleportHQ', 'teleporthq.io', 'Web & App Dev', 'Limit', 'Free tier', 'Collaborative low-code frontend builder with AI export.'],
-      ['Locofy', 'locofy.ai', 'Web & App Dev', 'Limit', 'Free credits', 'Convert Figma designs into clean frontend code with AI.'],
-      ['Anima', 'animaapp.com', 'Web & App Dev', 'Limit', 'Free tier', 'Transform Figma prototypes into React and HTML code.'],
-      ['DhiWise', 'dhiwise.com', 'Web & App Dev', 'Limit', 'Free tier', 'Programming platform converting designs into app code.'],
-      ['FlutterFlow', 'flutterflow.io', 'Web & App Dev', 'Limit', 'Free tier', 'Visual iOS and Android app builder with AI generation.'],
-      ['Bubble', 'bubble.io', 'Web & App Dev', 'Limit', 'Free dev tier', 'Full-stack no-code web app builder with AI assistant.'],
-      ['Glide', 'glideapps.com', 'Web & App Dev', 'Limit', 'Free tier', 'Turn spreadsheets and databases into polished apps.'],
-      ['Softr', 'softr.io', 'Web & App Dev', 'Limit', 'Free tier', 'Build client portals and internal tools with AI.'],
-      ['Adalo', 'adalo.com', 'Web & App Dev', 'Limit', 'Free tier', 'No-code mobile and web app builder for founders.'],
-      ['Bravo Studio', 'bravostudio.app', 'Web & App Dev', 'Limit', 'Free tier', 'Turn Figma designs into native iOS and Android apps.'],
-      ['Thunkable', 'thunkable.com', 'Web & App Dev', 'Limit', 'Free tier', 'Drag-and-drop native mobile app builder with AI.'],
-      ['Draftbit', 'draftbit.com', 'Web & App Dev', 'Limit', 'Free tier', 'Visually build React Native mobile apps with source export.'],
-      ['Plasmic', 'plasmic.app', 'Web & App Dev', 'Open Source', 'Open core', 'Visual page and app builder integrated with codebases.'],
-      ['Toddle', 'toddle.dev', 'Web & App Dev', 'Limit', 'Free tier', 'Visual web app builder built for professional devs.'],
-      ['WeWeb', 'weweb.io', 'Web & App Dev', 'Limit', 'Free tier', 'No-code frontend builder for modern API-driven apps.'],
-      ['Xano', 'xano.com', 'Web & App Dev', 'Limit', 'Free tier', 'Scalable no-code backend with AI API helpers.'],
-      ['Supabase AI', 'supabase.com', 'Web & App Dev', 'Open Source', 'Generous free', 'Open-source Postgres platform with AI SQL assistant.'],
-      ['Netlify', 'netlify.com', 'Web & App Dev', 'Limit', 'Free starter', 'Deploy, host, and scale modern web apps instantly.'],
-      ['Vercel', 'vercel.com', 'Web & App Dev', 'Limit', 'Free hobby', 'Frontend cloud and AI SDK platform for web developers.'],
-      ['Railway', 'railway.app', 'Web & App Dev', 'Limit', 'Trial credit', 'Modern infrastructure platform for instant deployments.'],
-      ['Render', 'render.com', 'Web & App Dev', 'Limit', 'Free tier', 'Unified cloud hosting for web services and databases.'],
-      ['Fly.io', 'fly.io', 'Web & App Dev', 'Limit', 'Free allowance', 'Deploy app servers close to users around the world.'],
-      ['CodeSandbox', 'codesandbox.io', 'Web & App Dev', 'Limit', 'Free tier', 'Instant cloud dev environments with AI assistance.'],
-      ['StackBlitz', 'stackblitz.com', 'Web & App Dev', 'Limit', 'Free tier', 'Instant full-stack WebContainer dev environment.'],
-      ['Glitch', 'glitch.com', 'Web & App Dev', 'Limit', 'Free tier', 'Friendly browser platform to remix and host web apps.'],
-      ['WordPress AI', 'wordpress.com', 'Web & App Dev', 'Limit', 'Free tier', 'AI writing and site building tools for WordPress.'],
-      ['Hostinger AI', 'hostinger.com', 'Web & App Dev', 'Paid', 'Hosting plans', 'AI website builder bundled with fast managed hosting.'],
-      ['Shopify Magic', 'shopify.com', 'Web & App Dev', 'Paid', 'In Shopify', 'AI suite for store copy, images, and merchant support.'],
-      ['Dorik', 'dorik.com', 'Web & App Dev', 'Limit', 'Free plan', 'No-code AI website builder for landing pages & blogs.'],
-      ['Typedream', 'typedream.com', 'Web & App Dev', 'Limit', 'Free site', 'Clean Notion-like website builder with AI page gen.'],
-      ['Carrd', 'carrd.co', 'Web & App Dev', 'Limit', 'Free sites', 'Simple, responsive one-page site builder for anything.'],
-      ['Unicorn Platform', 'unicornplatform.com', 'Web & App Dev', 'Limit', 'Free tier', 'AI landing page builder crafted for SaaS startups.'],
-
-      // --- Coding & Dev Tools (60) ---
-      ['Cursor', 'cursor.com', 'Coding & Dev', 'Limit', 'Free hobby', 'AI-first code editor built on VS Code with agent mode.'],
-      ['Windsurf', 'windsurf.com', 'Coding & Dev', 'Limit', 'Free credits', 'Agentic AI IDE with deep codebase context awareness.'],
-      ['GitHub Copilot', 'github.com/features/copilot', 'Coding & Dev', 'Limit', 'Free quota', 'AI pair programmer with autocomplete and chat in IDEs.'],
-      ['Claude Code', 'anthropic.com/claude-code', 'Coding & Dev', 'Paid', 'API / Pro', 'Agentic CLI coding assistant by Anthropic for repos.'],
-      ['OpenAI Codex', 'openai.com/codex', 'Coding & Dev', 'Paid', 'ChatGPT plans', 'Cloud software engineering agent by OpenAI.'],
-      ['Gemini CLI', 'github.com/google-gemini/gemini-cli', 'Coding & Dev', 'Open Source', 'Free tier', 'Open-source terminal AI agent powered by Gemini.'],
-      ['Cline', 'cline.bot', 'Coding & Dev', 'Open Source', 'BYO API key', 'Autonomous open-source coding agent extension for VS Code.'],
-      ['Roo Code', 'roocode.com', 'Coding & Dev', 'Open Source', 'BYO API key', 'Customizable AI coding assistant fork inside VS Code.'],
-      ['Aider', 'aider.chat', 'Coding & Dev', 'Open Source', 'BYO API key', 'Terminal-based AI pair programming with git integration.'],
-      ['Continue.dev', 'continue.dev', 'Coding & Dev', 'Open Source', '100% free', 'Open-source AI code assistant for VS Code & JetBrains.'],
-      ['Tabnine', 'tabnine.com', 'Coding & Dev', 'Limit', 'Free basic', 'Privacy-focused AI code completion for enterprise teams.'],
-      ['Codeium', 'codeium.com', 'Coding & Dev', 'Free', 'Free for devs', 'Fast AI code autocomplete and chat across 70+ languages.'],
-      ['Amazon Q Developer', 'aws.amazon.com/q/developer', 'Coding & Dev', 'Limit', 'Free tier', 'AWS coding companion for building and cloud ops.'],
-      ['Supermaven', 'supermaven.com', 'Coding & Dev', 'Limit', 'Free tier', 'Ultra-fast AI autocomplete with 1M-token context.'],
-      ['Sourcegraph Cody', 'sourcegraph.com/cody', 'Coding & Dev', 'Limit', 'Free tier', 'AI coding assistant grounded in your entire codebase.'],
-      ['Augment Code', 'augmentcode.com', 'Coding & Dev', 'Paid', 'Trial only', 'Context-engine AI platform built for large codebases.'],
-      ['Zed AI', 'zed.dev', 'Coding & Dev', 'Open Source', 'Free editor', 'High-performance multiplayer code editor with built-in AI.'],
-      ['Void Editor', 'voideditor.com', 'Coding & Dev', 'Open Source', '100% free', 'Open-source AI code editor supporting local models.'],
-      ['Trae', 'trae.ai', 'Coding & Dev', 'Free', 'Free access', 'Adaptive AI IDE built by ByteDance for fast coding.'],
-      ['PearAI', 'trypear.ai', 'Coding & Dev', 'Open Source', 'Open core', 'Open-source AI code editor aggregating top dev tools.'],
-      ['Qodo', 'qodo.ai', 'Coding & Dev', 'Limit', 'Free tier', 'AI code integrity, test generation, and PR reviews.'],
-      ['Sweep', 'sweep.dev', 'Coding & Dev', 'Open Source', 'Open core', 'JetBrains and GitHub AI assistant for bugs and PRs.'],
-      ['Devin', 'devin.ai', 'Coding & Dev', 'Paid', 'Subscription', 'Autonomous AI software engineer by Cognition Labs.'],
-      ['OpenHands', 'all-hands.dev', 'Coding & Dev', 'Open Source', '100% free', 'Open-source platform for autonomous AI software agents.'],
-      ['SWE-agent', 'swe-agent.com', 'Coding & Dev', 'Open Source', '100% free', 'Agent framework that turns LMs into software engineers.'],
-      ['Mentat', 'mentat.ai', 'Coding & Dev', 'Open Source', 'Open core', 'AI coding assistant that edits multiple files cleanly.'],
-      ['GPT Engineer', 'gptengineer.app', 'Coding & Dev', 'Open Source', 'Open source', 'Specify what you want to build and let AI write it.'],
-      ['Smol Developer', 'github.com/smol-ai/developer', 'Coding & Dev', 'Open Source', '100% free', 'Lightweight codebase scaffolding agent in Python.'],
-      ['MetaGPT', 'github.com/geekan/MetaGPT', 'Coding & Dev', 'Open Source', '100% free', 'Multi-agent framework simulating a software company.'],
-      ['CrewAI', 'crewai.com', 'Coding & Dev', 'Open Source', 'Open core', 'Framework for orchestrating role-playing AI agents.'],
-      ['AutoGen', 'microsoft.github.io/autogen', 'Coding & Dev', 'Open Source', '100% free', 'Microsoft framework for multi-agent AI applications.'],
-      ['LangGraph', 'langchain.com/langgraph', 'Coding & Dev', 'Open Source', '100% free', 'Build stateful, multi-actor AI agent workflows.'],
-      ['LangChain', 'langchain.com', 'Coding & Dev', 'Open Source', '100% free', 'Popular framework for building LLM-powered apps.'],
-      ['LlamaIndex', 'llamaindex.ai', 'Coding & Dev', 'Open Source', 'Open core', 'Data framework for connecting custom data to LLMs.'],
-      ['Dify', 'dify.ai', 'Coding & Dev', 'Open Source', 'Open core', 'Visual LLM app development and agent orchestration.'],
-      ['Flowise', 'flowiseai.com', 'Coding & Dev', 'Open Source', '100% free', 'Drag-and-drop UI to build customized LLM flows.'],
-      ['Langflow', 'langflow.org', 'Coding & Dev', 'Open Source', '100% free', 'Visual low-code builder for RAG and multi-agent apps.'],
-      ['n8n AI', 'n8n.io', 'Coding & Dev', 'Open Source', 'Self-host free', 'Fair-code workflow automation built for AI agents.'],
-      ['Make AI', 'make.com', 'Coding & Dev', 'Limit', '1k ops/mo', 'Visual automation platform connecting AI to 2k+ apps.'],
-      ['Zapier Agents', 'zapier.com/agents', 'Coding & Dev', 'Limit', 'Free tasks', 'Train AI teammates to automate work across 7k+ apps.'],
-      ['Stack AI', 'stack-ai.com', 'Coding & Dev', 'Limit', 'Free tier', 'No-code enterprise platform for building AI assistants.'],
-      ['Rivet', 'rivet.ironcladapp.com', 'Coding & Dev', 'Open Source', '100% free', 'Open-source visual AI programming environment.'],
-      ['Vellum', 'vellum.ai', 'Coding & Dev', 'Paid', 'Trial only', 'LLM development platform for prompts, evals & deploys.'],
-      ['Helicone', 'helicone.ai', 'Coding & Dev', 'Open Source', 'Free tier', 'Open-source LLM observability and cost tracking proxy.'],
-      ['Langfuse', 'langfuse.com', 'Coding & Dev', 'Open Source', 'Free hobby', 'Open-source LLM tracing, evals, and prompt management.'],
-      ['Weights & Biases', 'wandb.ai', 'Coding & Dev', 'Limit', 'Free personal', 'Experiment tracking and evaluation platform for ML.'],
-      ['MLflow', 'mlflow.org', 'Coding & Dev', 'Open Source', '100% free', 'Open-source platform for the full ML lifecycle.'],
-      ['Modal', 'modal.com', 'Coding & Dev', 'Limit', '$30/mo free', 'Serverless cloud compute built for Python AI workloads.'],
-      ['RunPod', 'runpod.io', 'Coding & Dev', 'Paid', 'Per-second', 'Affordable cloud GPUs for AI training and inference.'],
-      ['Vast.ai', 'vast.ai', 'Coding & Dev', 'Paid', 'Marketplace', 'Low-cost peer-to-peer GPU rental marketplace.'],
-      ['Lambda Labs', 'lambdalabs.com', 'Coding & Dev', 'Paid', 'Per-hour GPU', 'Cloud GPU clusters engineered for deep learning.'],
-      ['Kaggle', 'kaggle.com', 'Coding & Dev', 'Free', 'Free GPUs', 'Data science platform with free weekly GPU notebooks.'],
-      ['Google Colab', 'colab.research.google.com', 'Coding & Dev', 'Limit', 'Free GPU tier', 'Hosted Jupyter notebooks with zero setup in browser.'],
-      ['Lightning AI', 'lightning.ai', 'Coding & Dev', 'Limit', 'Free GPU hrs', 'Cloud studios for PyTorch training and AI serving.'],
-      ['BentoML', 'bentoml.com', 'Coding & Dev', 'Open Source', 'Open core', 'Build, ship, and scale production AI inference APIs.'],
-      ['Ray', 'ray.io', 'Coding & Dev', 'Open Source', '100% free', 'Distributed compute framework for scaling AI workloads.'],
-      ['vLLM', 'vllm.ai', 'Coding & Dev', 'Open Source', '100% free', 'High-throughput, memory-efficient LLM serving engine.'],
-      ['SGLang', 'github.com/sgl-project/sglang', 'Coding & Dev', 'Open Source', '100% free', 'Fast structured generation and serving for LLMs/VLMs.'],
-      ['Unsloth', 'unsloth.ai', 'Coding & Dev', 'Open Source', 'Open core', 'Train and fine-tune LLMs 2x faster with less VRAM.'],
-      ['Axolotl', 'github.com/axolotl-ai-cloud/axolotl', 'Coding & Dev', 'Open Source', '100% free', 'YAML-driven fine-tuning toolkit for modern LLMs.'],
-
-      // --- Audio & Voice (45) ---
-      ['ElevenLabs', 'elevenlabs.io', 'Audio & Voice', 'Limit', '10k credits/mo', 'Realistic AI voice cloning, dubbing, and text-to-speech.'],
-      ['PlayHT', 'play.ht', 'Audio & Voice', 'Limit', 'Free starter', 'Conversational AI voice agents and realistic speech API.'],
-      ['Murf AI', 'murf.ai', 'Audio & Voice', 'Limit', '10 mins free', 'Studio-quality AI voiceovers for videos and courses.'],
-      ['WellSaid Labs', 'wellsaidlabs.com', 'Audio & Voice', 'Paid', 'Trial only', 'Enterprise AI voiceover platform for brand narration.'],
-      ['Lovo.ai', 'lovo.ai', 'Audio & Voice', 'Limit', 'Trial only', 'AI voice generator and video editor with 500+ voices.'],
-      ['Resemble AI', 'resemble.ai', 'Audio & Voice', 'Paid', 'Pay-as-you-go', 'Real-time voice cloning and deepfake audio detection.'],
-      ['Speechify', 'speechify.com', 'Audio & Voice', 'Limit', 'Free voices', 'Turn PDFs, articles, and books into natural audio.'],
-      ['NaturalReaders', 'naturalreaders.com', 'Audio & Voice', 'Limit', 'Free tier', 'Text-to-speech reader for documents and web pages.'],
-      ['Listnr', 'listnr.ai', 'Audio & Voice', 'Limit', '1k words/mo', 'AI voice generator and podcast hosting platform.'],
-      ['Speechma', 'speechma.com', 'Audio & Voice', 'Free', '100% free', 'Simple free online AI text-to-speech voice converter.'],
-      ['Kokoro TTS', 'huggingface.co/hexgrad/Kokoro-82M', 'Audio & Voice', 'Open Source', '100% free', 'Lightweight, surprisingly natural open-weight TTS model.'],
-      ['Bark', 'github.com/suno-ai/bark', 'Audio & Voice', 'Open Source', '100% free', 'Transformer text-to-audio model supporting laughter & SFX.'],
-      ['XTTS', 'github.com/coqui-ai/TTS', 'Audio & Voice', 'Open Source', '100% free', 'Multilingual voice cloning TTS model from Coqui.'],
-      ['Coqui', 'coqui.ai', 'Audio & Voice', 'Open Source', 'Open models', 'Legacy open-source speech synthesis toolkit community.'],
-      ['Fish Audio', 'fish.audio', 'Audio & Voice', 'Limit', 'Free tier', 'Expressive open-source TTS and instant voice cloning.'],
-      ['Cartesia', 'cartesia.ai', 'Audio & Voice', 'Limit', 'Free dev tier', 'Ultra-low-latency streaming voice synthesis platform.'],
-      ['Deepgram', 'deepgram.com', 'Audio & Voice', 'Limit', '$200 credit', 'Fast speech-to-text and voice agent APIs for devs.'],
-      ['AssemblyAI', 'assemblyai.com', 'Audio & Voice', 'Limit', 'Free credits', 'Accurate transcription and audio intelligence APIs.'],
-      ['Whisper', 'openai.com/research/whisper', 'Audio & Voice', 'Open Source', '100% free', 'OpenAI multilingual speech recognition foundation model.'],
-      ['Gladia', 'gladia.io', 'Audio & Voice', 'Limit', 'Free hrs/mo', 'Real-time transcription API for call centers and apps.'],
-      ['Rev AI', 'rev.ai', 'Audio & Voice', 'Limit', 'Free credits', 'Enterprise speech-to-text API with high accuracy.'],
-      ['Otter.ai', 'otter.ai', 'Audio & Voice', 'Limit', '300 mins/mo', 'Real-time AI meeting notes, transcripts & summaries.'],
-      ['Fireflies.ai', 'fireflies.ai', 'Audio & Voice', 'Limit', 'Free tier', 'Record, transcribe, and search all team voice meetings.'],
-      ['Fathom', 'fathom.video', 'Audio & Voice', 'Free', 'Free personal', 'AI meeting assistant that records & summarizes calls.'],
-      ['Granola', 'granola.ai', 'Audio & Voice', 'Limit', 'Free meetings', 'AI notepad that enhances your own rough meeting notes.'],
-      ['Krisp', 'krisp.ai', 'Audio & Voice', 'Limit', '60 mins/day', 'AI noise cancellation and real-time call transcription.'],
-      ['Adobe Podcast Enhance', 'podcast.adobe.com/enhance', 'Audio & Voice', 'Limit', 'Free enhance', 'Remove background noise and echo for studio voice.'],
-      ['Descript Studio Sound', 'descript.com/studio-sound', 'Audio & Voice', 'Limit', 'Free tier', 'One-click AI vocal isolation and room echo removal.'],
-      ['Cleanvoice', 'cleanvoice.ai', 'Audio & Voice', 'Limit', '30 mins free', 'Remove filler words, stutters, and mouth sounds fast.'],
-      ['Podcastle', 'podcastle.ai', 'Audio & Voice', 'Limit', 'Free tier', 'AI podcast recording, editing, and voice enhancement.'],
-      ['Riverside Magic Audio', 'riverside.fm', 'Audio & Voice', 'Limit', 'Free tier', 'Studio remote recording with one-click AI audio polish.'],
-      ['Auphonic', 'auphonic.com', 'Audio & Voice', 'Limit', '2 hrs/mo free', 'Automatic audio leveling, noise reduction & mastering.'],
-      ['Voice.ai', 'voice.ai', 'Audio & Voice', 'Limit', 'Free basic', 'Real-time AI voice changer for streaming and calls.'],
-      ['Kits.ai', 'kits.ai', 'Audio & Voice', 'Limit', 'Free tier', 'Royalty-free AI vocal conversion and choir studio.'],
-      ['Lalal.ai', 'lalal.ai', 'Audio & Voice', 'Limit', 'Free preview', 'High-precision AI vocal, drum, and instrument splitter.'],
-      ['Moises', 'moises.ai', 'Audio & Voice', 'Limit', '5 tracks/mo', 'Practice and isolate stems from songs with AI.'],
-      ['Ultimate Vocal Remover', 'ultimatevocalremover.com', 'Audio & Voice', 'Open Source', '100% free', 'Best open-source desktop app for stem separation.'],
-      ['StemRoller', 'stemroller.com', 'Audio & Voice', 'Open Source', '100% free', 'Split any song into vocals and instrument stems free.'],
-      ['AudioShake', 'audioshake.ai', 'Audio & Voice', 'Paid', 'Enterprise', 'Pro-grade AI stem separation for labels and sync.'],
-      ['Voicemod', 'voicemod.net', 'Audio & Voice', 'Limit', 'Free voices', 'Real-time AI voice changer and soundboard for PC.'],
-      ['Respeecher', 'respeecher.com', 'Audio & Voice', 'Paid', 'Studio plans', 'Hollywood-grade speech-to-speech voice synthesis.'],
-      ['Altered Studio', 'altered.ai', 'Audio & Voice', 'Limit', 'Free tier', 'Professional voice morphing and post-production suite.'],
-      ['DupDub', 'dupdub.com', 'Audio & Voice', 'Limit', 'Free trial', 'AI voiceover, avatar, and content creation platform.'],
-      ['Typecast', 'typecast.ai', 'Audio & Voice', 'Limit', 'Free exports', 'Emotional AI voice actors for video narration.'],
-      ['Hume AI', 'hume.ai', 'Audio & Voice', 'Limit', 'Free tier', 'Empathic voice AI that detects and expresses emotion.'],
-
-      // --- Music & SFX (30) ---
-      ['Suno', 'suno.com', 'Music', 'Limit', '50 daily credits', 'Generate full songs with vocals and lyrics from prompts.'],
-      ['Udio', 'udio.com', 'Music', 'Limit', 'Monthly credits', 'High-fidelity AI music generation across every genre.'],
-      ['Riffusion', 'riffusion.com', 'Music', 'Free', 'Free web app', 'Real-time AI song generation and stem remixing studio.'],
-      ['Mubert', 'mubert.com', 'Music', 'Limit', '25 tracks/mo', 'Royalty-free generative background music for creators.'],
-      ['Soundraw', 'soundraw.io', 'Music', 'Limit', 'Free preview', 'Customize royalty-free AI beats and background tracks.'],
-      ['Boomy', 'boomy.com', 'Music', 'Limit', 'Free saves', 'Create and distribute original AI songs in seconds.'],
-      ['AIVA', 'aiva.ai', 'Music', 'Limit', '3 downloads/mo', 'AI music composer for cinematic soundtracks and games.'],
-      ['Beatoven.ai', 'beatoven.ai', 'Music', 'Limit', 'Free tier', 'Mood-based royalty-free background music for videos.'],
-      ['Loudly', 'loudly.com', 'Music', 'Limit', 'Free tier', 'AI music generator tailored for social media creators.'],
-      ['Ecrett Music', 'ecrettmusic.com', 'Music', 'Limit', 'Free preview', 'Pick scene, mood, and genre to generate custom music.'],
-      ['Amper', 'shutterstock.com/music', 'Music', 'Paid', 'Shutterstock', 'AI music creation integrated into Shutterstock library.'],
-      ['Splash Pro', 'splashmusic.com', 'Music', 'Limit', 'Free tier', 'Generate songs, raps, and custom beats with AI.'],
-      ['SongR', 'songr.ai', 'Music', 'Free', 'Free web app', 'Turn a short text prompt into a sung AI track.'],
-      ['Stable Audio', 'stableaudio.com', 'Music', 'Limit', '20 tracks/mo', 'High-quality music and audio generation by Stability AI.'],
-      ['MusicGen', 'github.com/facebookresearch/audiocraft', 'Music', 'Open Source', '100% free', 'Meta open-source text-to-music generation model.'],
-      ['AudioCraft', 'audiocraft.metademolab.com', 'Music', 'Open Source', '100% free', 'PyTorch library for deep learning audio and music gen.'],
-      ['AudioLDM', 'github.com/haoheliu/AudioLDM', 'Music', 'Open Source', '100% free', 'Open-source latent diffusion model for text-to-audio.'],
-      ['Tango', 'github.com/declare-lab/tango', 'Music', 'Open Source', '100% free', 'Text-to-audio diffusion model for sound effects.'],
-      ['ElevenLabs SFX', 'elevenlabs.io/sound-effects', 'Music', 'Limit', 'Free credits', 'Generate custom cinematic sound effects from text.'],
-      ['MyEdit', 'myedit.online', 'Music', 'Limit', 'Free tier', 'Online AI audio, music generator, and SFX editor.'],
-      ['Tuney', 'tuney.io', 'Music', 'Limit', 'Free tier', 'Remix licensed tracks automatically to match video length.'],
-      ['Hydrabase', 'hydrabase.com', 'Music', 'Limit', 'Free beta', 'AI-assisted music discovery and production companion.'],
-      ['Hooktheory', 'hooktheory.com', 'Music', 'Limit', 'Free tier', 'Smart chord progression and songwriting theory assistant.'],
-      ['Landis', 'landis.ai', 'Music', 'Limit', 'Free tier', 'AI soundscapes tailored for focus and relaxation.'],
-      ['LANDR', 'landr.com', 'Music', 'Paid', 'Subscription', 'AI audio mastering, distribution, and sample plugins.'],
-      ['Masterchannel', 'masterchannel.ai', 'Music', 'Limit', 'Free preview', 'Cloud AI mastering for artists and podcasters.'],
-      ['Cryo Mix', 'cryo-mix.com', 'Music', 'Limit', 'Free preview', 'Automated AI mixing and mastering for vocal tracks.'],
-      ['Moises AI Studio', 'studio.moises.ai', 'Music', 'Limit', 'Free tier', 'Generate backing tracks, chords, and stems with AI.'],
-      ['BandLab SongStarter', 'bandlab.com/songstarter', 'Music', 'Free', '100% free', 'Free AI music idea generator inside BandLab DAW.'],
-      ['Soundful', 'soundful.com', 'Music', 'Limit', 'Free downloads', 'Royalty-free AI background music studio for brands.'],
-
-      // --- Design & UI (45) ---
-      ['Figma AI', 'figma.com', 'Design & UI', 'Limit', 'In Figma', 'Auto-layout, prototype, and generate UI assets in Figma.'],
-      ['Galileo AI', 'usegalileo.ai', 'Design & UI', 'Limit', 'Free credits', 'Generate editable UI screens from simple text prompts.'],
-      ['Uizard', 'uizard.io', 'Design & UI', 'Limit', 'Free projects', 'Turn hand-drawn sketches into clickable UI mockups.'],
-      ['Visily', 'visily.ai', 'Design & UI', 'Limit', 'Free tier', 'AI wireframing tool for non-designers and product teams.'],
-      ['Penpot', 'penpot.app', 'Design & UI', 'Open Source', '100% free', 'Open-source design and prototyping platform for teams.'],
-      ['Magician', 'magician.design', 'Design & UI', 'Paid', 'Figma plugin', 'Generate icons, copy, and images directly inside Figma.'],
-      ['Genius', 'genius.design', 'Design & UI', 'Paid', 'Figma plugin', 'AI design companion that auto-completes Figma layouts.'],
-      ['Diagram', 'diagram.com', 'Design & UI', 'Free', 'Figma suite', 'Design automation plugins by the Diagram team.'],
-      ['Khroma', 'khroma.co', 'Design & UI', 'Free', '100% free', 'AI color palette generator trained on your preferences.'],
-      ['Huemint', 'huemint.com', 'Design & UI', 'Free', '100% free', 'Machine learning color scheme generator for branding.'],
-      ['Coolors AI', 'coolors.co', 'Design & UI', 'Limit', 'Free core', 'Fast color palette generator with AI contrast checks.'],
-      ['Fontjoy', 'fontjoy.com', 'Design & UI', 'Free', '100% free', 'Deep learning tool for balanced font pairings.'],
-      ['Looka', 'looka.com', 'Design & UI', 'Paid', 'Free preview', 'Design minimalist logos and complete brand kits fast.'],
-      ['Brandmark', 'brandmark.io', 'Design & UI', 'Paid', 'One-time', 'AI logo creator with full typography and color guides.'],
-      ['Tailor Brands', 'tailorbrands.com', 'Design & UI', 'Paid', 'Free preview', 'AI logo maker and small business branding suite.'],
-      ['Namelix', 'namelix.com', 'Design & UI', 'Free', '100% free', 'Generate short, brandable business names with AI.'],
-      ['Wix Logo Maker', 'wix.com/logo/maker', 'Design & UI', 'Paid', 'Free preview', 'Create custom business logos with guided AI prompts.'],
-      ['Hatchful', 'shopify.com/tools/logo-maker', 'Design & UI', 'Free', '100% free', 'Free logo generator created by Shopify.'],
-      ['Canva Magic Studio', 'canva.com/magic', 'Design & UI', 'Limit', 'Free + Pro', 'All-in-one visual design suite with Magic AI tools.'],
-      ['Adobe Express', 'adobe.com/express', 'Design & UI', 'Limit', 'Free tier', 'Quick social graphics and flyers powered by Firefly AI.'],
-      ['Kittl', 'kittl.com', 'Design & UI', 'Limit', 'Free tier', 'Vector design platform with AI typography and art tools.'],
-      ['Piktochart', 'piktochart.com', 'Design & UI', 'Limit', 'Free tier', 'Create infographics, charts, and reports with AI.'],
-      ['Venngage', 'venngage.com', 'Design & UI', 'Limit', 'Free tier', 'AI infographic and accessible presentation maker.'],
-      ['Infogram', 'infogram.com', 'Design & UI', 'Limit', 'Free tier', 'Interactive data visualization and infographic builder.'],
-      ['Gamma', 'gamma.app', 'Design & UI', 'Limit', '400 credits', 'Generate sleek presentations, docs, and webpages fast.'],
-      ['Tome', 'tome.app', 'Design & UI', 'Limit', 'Free basic', 'AI storytelling platform for interactive slide decks.'],
-      ['Beautiful.ai', 'beautiful.ai', 'Design & UI', 'Paid', '14-day trial', 'Presentation app that auto-designs every single slide.'],
-      ['Decktopus', 'decktopus.com', 'Design & UI', 'Paid', 'Free preview', 'AI presentation generator with Q&A and slide notes.'],
-      ['SlidesAI', 'slidesai.io', 'Design & UI', 'Limit', '3 decks/mo', 'Google Slides add-on turning text into ready decks.'],
-      ['Pitch', 'pitch.com', 'Design & UI', 'Limit', 'Free tier', 'Collaborative presentation workspace with AI drafts.'],
-      ['Chronicle', 'chroniclehq.com', 'Design & UI', 'Limit', 'Free beta', 'Modern interactive presentation maker with smart blocks.'],
-      ['Presentations.ai', 'presentations.ai', 'Design & UI', 'Limit', 'Free tier', 'ChatGPT-style prompt-to-deck slide designer.'],
-      ['Plus AI', 'plusai.com', 'Design & UI', 'Paid', '7-day trial', 'AI presentation add-on for Google Slides & PowerPoint.'],
-      ['Napkin AI', 'napkin.ai', 'Design & UI', 'Limit', 'Free tier', 'Turn plain text notes into clean visual diagrams instantly.'],
-      ['Whimsical AI', 'whimsical.com', 'Design & UI', 'Limit', 'Free tier', 'Auto-generate flowcharts, mind maps, and wireframes.'],
-      ['Miro Assist', 'miro.com/ai', 'Design & UI', 'Limit', 'Free boards', 'Collaborative whiteboard with AI clustering & diagrams.'],
-      ['FigJam AI', 'figma.com/figjam', 'Design & UI', 'Limit', 'Free tier', 'Generate brainstorm templates and retro boards fast.'],
-      ['Excalidraw+', 'excalidraw.com', 'Design & UI', 'Open Source', 'Open core', 'Hand-drawn style diagramming with text-to-diagram AI.'],
-      ['Eraser.io', 'eraser.io', 'Design & UI', 'Limit', 'Free tier', 'Technical architecture diagrams generated from text/code.'],
-      ['Mermaid Chart', 'mermaidchart.com', 'Design & UI', 'Open Source', 'Open core', 'Diagram-as-code platform with AI syntax generation.'],
-      ['Diagram.io', 'app.diagrams.net', 'Design & UI', 'Open Source', '100% free', 'Free open-source flowchart and architecture diagrammer.'],
-      ['Relume Library', 'relume.io/components', 'Design & UI', 'Limit', 'Free tier', 'Largest Webflow & Figma UI component library with AI.'],
-      ['IconifyAI', 'iconifyai.com', 'Design & UI', 'Paid', 'Credit packs', 'Generate cohesive custom app icons with AI in seconds.'],
-      ['SVG.io', 'svg.io', 'Design & UI', 'Limit', 'Free tier', 'Generate scalable vector graphics from short prompts.'],
-      ['Recraft Vector', 'recraft.ai/ai-vector-generator', 'Design & UI', 'Limit', 'Daily credits', 'Dedicated editable SVG vector generator for brands.'],
-
-      // --- 3D & Animation (35) ---
-      ['Meshy', 'meshy.ai', '3D & Animation', 'Limit', '200 credits/mo', 'Turn text or images into textured 3D models rapidly.'],
-      ['Tripo AI', 'tripo3d.ai', '3D & Animation', 'Limit', 'Monthly credits', 'Fast AI 3D object generator for games, AR, and print.'],
-      ['Rodin', 'hyper3d.ai', '3D & Animation', 'Limit', 'Starter credits', 'High-precision photorealistic 3D model generator.'],
-      ['Luma Genie', 'lumalabs.ai/genie', '3D & Animation', 'Limit', 'Free preview', 'Generate 3D assets from text prompts in seconds.'],
-      ['Spline AI', 'spline.design/ai', '3D & Animation', 'Limit', 'Free basic', 'Design interactive 3D web scenes directly in browser.'],
-      ['Masterpiece X', 'masterpiecex.com', '3D & Animation', 'Limit', 'Starter credits', 'Text-to-3D asset generator for games and creators.'],
-      ['Kaedim', 'kaedim3d.com', '3D & Animation', 'Paid', 'Studio plans', 'Production-ready 3D meshes from 2D concept sketches.'],
-      ['Sloyd', 'sloyd.ai', '3D & Animation', 'Limit', 'Free tier', 'Parametric AI 3D model generator for indie game devs.'],
-      ['3DFY.ai', '3dfy.ai', '3D & Animation', 'Limit', 'Free tier', 'Generate high-quality 3D assets from text prompts.'],
-      ['CSM', 'csm.ai', '3D & Animation', 'Limit', 'Free credits', 'Common Sense Machines image-to-3D mesh generator.'],
-      ['Shap-E', 'github.com/openai/shap-e', '3D & Animation', 'Open Source', '100% free', 'OpenAI open-source conditional 3D asset generator.'],
-      ['Point-E', 'github.com/openai/point-e', '3D & Animation', 'Open Source', '100% free', 'Fast 3D point cloud generation model by OpenAI.'],
-      ['DreamFusion', 'dreamfusion3d.github.io', '3D & Animation', 'Open Source', 'Research', 'Google text-to-3D generation using 2D diffusion.'],
-      ['Polycam', 'polycam.ai', '3D & Animation', 'Limit', 'Free tier', '3D scanning and Gaussian splatting capture app.'],
-      ['Luma Capture', 'lumalabs.ai', '3D & Animation', 'Limit', 'Free tier', 'Capture photorealistic 3D scenes with your phone.'],
-      ['Nerfstudio', 'docs.nerf.studio', '3D & Animation', 'Open Source', '100% free', 'Open-source framework for NeRF 3D reconstruction.'],
-      ['Kiri Engine', 'kiriengine.app', '3D & Animation', 'Limit', 'Free exports', 'AI photogrammetry and 3D scanning on mobile.'],
-      ['RealityCapture', 'capturingreality.com', '3D & Animation', 'Limit', 'Free indie', 'High-speed photogrammetry 3D scanning software.'],
-      ['Mixamo', 'mixamo.com', '3D & Animation', 'Free', 'Free Adobe acct', 'Auto-rigging and 3D character animation library.'],
-      ['DeepMotion', 'deepmotion.com', '3D & Animation', 'Limit', 'Monthly credits', 'AI motion capture transforming videos into 3D rigs.'],
-      ['Rokoko Vision', 'rokoko.com/products/vision', '3D & Animation', 'Free', 'Free basic', 'Turn webcam or uploaded video into 3D mocap data.'],
-      ['Plask', 'plask.ai', '3D & Animation', 'Limit', 'Free tier', 'Browser-based AI motion capture and pose editor.'],
-      ['Move.ai', 'move.ai', '3D & Animation', 'Limit', 'Trial credits', 'Markerless AI motion capture using standard cameras.'],
-      ['Cascadeur', 'cascadeur.com', '3D & Animation', 'Limit', 'Free indie', 'Physics-based 3D character animation software with AI.'],
-      ['Inworld AI', 'inworld.ai', '3D & Animation', 'Limit', 'Free dev tier', 'Create intelligent, expressive NPCs for games and VR.'],
-      ['Convai', 'convai.com', '3D & Animation', 'Limit', 'Free tier', 'Conversational AI characters for Unreal and Unity.'],
-      ['Charisma.ai', 'charisma.ai', '3D & Animation', 'Limit', 'Free tier', 'Interactive storytelling and digital character engine.'],
-      ['Scenario 3D', 'scenario.com', '3D & Animation', 'Limit', 'Free starter', 'AI textures, skyboxes, and consistent game assets.'],
-      ['Rosebud AI', 'rosebud.ai', '3D & Animation', 'Limit', 'Free tier', 'Generate playable 2D and 3D web games from prompts.'],
-      ['AI Dungeon', 'aidungeon.com', '3D & Animation', 'Limit', 'Free tier', 'Infinite AI-powered text adventure roleplaying game.'],
-      ['Hidden Door', 'hiddendoor.co', '3D & Animation', 'Limit', 'Free beta', 'Turn books and worlds into interactive social games.'],
-      ['Skybox AI', 'skybox.blockadelabs.com', '3D & Animation', 'Limit', 'Free gens', 'Create 360-degree immersive AI skybox environments.'],
-      ['Promethean AI', 'prometheanai.com', '3D & Animation', 'Limit', 'Free indie', 'AI assistant for building rich 3D game environments.'],
-      ['Unity Muse', 'unity.com/products/muse', '3D & Animation', 'Paid', 'Subscription', 'Generative AI toolkit built inside Unity Engine.'],
-      ['MetaHuman', 'metahuman.unrealengine.com', '3D & Animation', 'Free', 'Free Unreal', 'Create photorealistic rigged digital humans fast.'],
-
-      // --- Writing & SEO (45) ---
-      ['Jasper', 'jasper.ai', 'Writing & SEO', 'Paid', 'Trial only', 'Enterprise marketing copywriter built for brand voice.'],
-      ['Copy.ai', 'copy.ai', 'Writing & SEO', 'Limit', '2k words/mo', 'AI platform for sales copy, blogs & GTM workflows.'],
-      ['Writesonic', 'writesonic.com', 'Writing & SEO', 'Limit', 'Starter credits', 'SEO article writer and AI content marketing suite.'],
-      ['Rytr', 'rytr.me', 'Writing & SEO', 'Limit', '10k chars/mo', 'Fast AI writing assistant for emails, ads & blogs.'],
-      ['Anyword', 'anyword.com', 'Writing & SEO', 'Paid', '7-day trial', 'Performance-scored AI copywriting for marketers.'],
-      ['Sudowrite', 'sudowrite.com', 'Writing & SEO', 'Paid', 'Trial credits', 'Creative writing AI partner crafted for fiction authors.'],
-      ['NovelAI', 'novelai.net', 'Writing & SEO', 'Paid', 'Subscription', 'AI-assisted storytelling and creative prose platform.'],
-      ['Squibler', 'squibler.io', 'Writing & SEO', 'Limit', 'Free tier', 'AI book and screenplay writing studio for authors.'],
-      ['Grammarly', 'grammarly.com', 'Writing & SEO', 'Limit', 'Free checks', 'AI writing partner for grammar, clarity, and tone.'],
-      ['QuillBot', 'quillbot.com', 'Writing & SEO', 'Limit', '125 words free', 'Paraphrasing, grammar checking & summarizing tool.'],
-      ['Wordtune', 'wordtune.com', 'Writing & SEO', 'Limit', '10/day free', 'AI reading and rewriting companion for clearer text.'],
-      ['Hemingway', 'hemingwayapp.com', 'Writing & SEO', 'Limit', 'Free editor', 'Makes writing bold, clear, and readable with AI fixes.'],
-      ['ProWritingAid', 'prowritingaid.com', 'Writing & SEO', 'Limit', '500 words free', 'Deep style editor and grammar checker for authors.'],
-      ['DeepL Write', 'deepl.com/write', 'Writing & SEO', 'Limit', 'Free tier', 'AI writing companion to refine phrasing and style.'],
-      ['LanguageTool', 'languagetool.org', 'Writing & SEO', 'Open Source', 'Open core', 'Multilingual grammar, style, and spell checker.'],
-      ['Surfer SEO', 'surferseo.com', 'Writing & SEO', 'Paid', 'Subscription', 'Data-driven AI content editor and SEO audit tool.'],
-      ['Frase', 'frase.io', 'Writing & SEO', 'Paid', 'Trial only', 'Research, outline, and optimize SEO articles fast.'],
-      ['Clearscope', 'clearscope.io', 'Writing & SEO', 'Paid', 'Enterprise', 'SEO content optimization platform for search growth.'],
-      ['MarketMuse', 'marketmuse.com', 'Writing & SEO', 'Limit', '10 queries/mo', 'AI content planning and topical authority analysis.'],
-      ['NeuronWriter', 'neuronwriter.com', 'Writing & SEO', 'Paid', 'Trial only', 'Semantic SEO content optimizer powered by AI.'],
-      ['Semrush AI', 'semrush.com', 'Writing & SEO', 'Limit', 'Free queries', 'All-in-one SEO toolkit with AI writing and keywords.'],
-      ['Ahrefs AI', 'ahrefs.com', 'Writing & SEO', 'Limit', 'Free tools', 'Backlink research, keyword analytics & AI helpers.'],
-      ['Mangools', 'mangools.com', 'Writing & SEO', 'Paid', 'Trial only', 'Friendly SEO toolkit for keyword and SERP research.'],
-      ['RankMath Content AI', 'rankmath.com', 'Writing & SEO', 'Limit', 'Free credits', 'WordPress SEO plugin with built-in AI writer.'],
-      ['Yoast AI', 'yoast.com', 'Writing & SEO', 'Paid', 'Premium', 'AI title and meta description generator for WordPress.'],
-      ['Koala Writer', 'koala.sh', 'Writing & SEO', 'Paid', 'Free trial', 'One-click SEO blog post writer backed by live SERPs.'],
-      ['Agility Writer', 'agilitywriter.ai', 'Writing & SEO', 'Paid', 'Credit packs', 'Long-form factual SEO article generator with outlines.'],
-      ['Autoblogging', 'autoblogging.ai', 'Writing & SEO', 'Paid', 'Credit packs', 'Bulk AI article generator for niche content sites.'],
-      ['Originality.ai', 'originality.ai', 'Writing & SEO', 'Paid', 'Pay-as-you-go', 'AI content detector and plagiarism checker for teams.'],
-      ['GPTZero', 'gptzero.me', 'Writing & SEO', 'Limit', 'Free scans', 'Accurate AI text detection for educators and writers.'],
-      ['ZeroGPT', 'zerogpt.com', 'Writing & SEO', 'Limit', 'Free tool', 'Quick browser-based AI content detection checker.'],
-      ['Copyleaks', 'copyleaks.com', 'Writing & SEO', 'Limit', 'Free scans', 'Enterprise AI detector and plagiarism prevention suite.'],
-      ['Turnitin AI', 'turnitin.com', 'Writing & SEO', 'Paid', 'Institutional', 'Academic integrity and AI writing detection system.'],
-      ['Undetectable AI', 'undetectable.ai', 'Writing & SEO', 'Limit', 'Free words', 'AI text humanizer and detector in one platform.'],
-      ['StealthWriter', 'stealthwriter.ai', 'Writing & SEO', 'Limit', 'Free tier', 'Rewrite AI drafts into natural human-sounding prose.'],
-      ['Jenni AI', 'jenni.ai', 'Writing & SEO', 'Limit', '200 words/day', 'Academic writing assistant with automatic citations.'],
-      ['EssayBot', 'essaybot.com', 'Writing & SEO', 'Limit', 'Free draft', 'Simple essay outlining and paragraph writing helper.'],
-      ['HyperWrite', 'hyperwriteai.com', 'Writing & SEO', 'Limit', 'Free msgs', 'Personal AI writing assistant and browser agent.'],
-      ['Compose AI', 'compose.ai', 'Writing & SEO', 'Limit', 'Free ext', 'Chrome extension for AI email autocomplete anywhere.'],
-      ['TextBlaze', 'blaze.today', 'Writing & SEO', 'Limit', 'Free tier', 'Smart text expander snippets with AI templates.'],
-      ['Magical', 'getmagical.com', 'Writing & SEO', 'Limit', 'Free ext', 'Automate repetitive typing, CRM updates & replies.'],
-      ['Lavender', 'lavender.ai', 'Writing & SEO', 'Limit', 'Free tier', 'AI sales email coach that boosts reply rates.'],
-      ['Instantly.ai', 'instantly.ai', 'Writing & SEO', 'Paid', 'Free trial', 'Cold email outreach automation with AI warmups.'],
-      ['Smartlead', 'smartlead.ai', 'Writing & SEO', 'Paid', 'Free trial', 'Scalable cold email infrastructure with AI replies.'],
-      ['Mailchimp AI', 'mailchimp.com', 'Writing & SEO', 'Limit', 'Free tier', 'Email marketing powered by Intuit Assist AI copy.'],
-
-      // --- Marketing & Ads (40) ---
-      ['AdCreative.ai', 'adcreative.ai', 'Marketing & Ads', 'Paid', '7-day trial', 'Generate high-converting ad banners and social posts.'],
-      ['Creatify AI', 'creatify.ai', 'Marketing & Ads', 'Limit', '10 credits', 'Turn any product URL into short UGC video ads.'],
-      ['Arcads AI', 'arcads.ai', 'Marketing & Ads', 'Paid', 'Subscription', 'Realistic AI spokespeople for paid social ads.'],
-      ['Pencil', 'trypencil.com', 'Marketing & Ads', 'Paid', 'Subscription', 'Predictive AI ad creative platform for brands.'],
-      ['Omneky', 'omneky.com', 'Marketing & Ads', 'Paid', 'Enterprise', 'Data-driven omnichannel AI ad generation platform.'],
-      ['Predis.ai', 'predis.ai', 'Marketing & Ads', 'Limit', '15 posts/mo', 'AI generator for carousels, reels, and captions.'],
-      ['Ocoya', 'ocoya.com', 'Marketing & Ads', 'Paid', '7-day trial', 'Create, schedule & analyze social posts with AI.'],
-      ['Lately.ai', 'lately.ai', 'Marketing & Ads', 'Paid', 'Trial only', 'Repurpose long content into dozens of social posts.'],
-      ['Taplio', 'taplio.com', 'Marketing & Ads', 'Paid', '7-day trial', 'LinkedIn growth suite with AI post writer & analytics.'],
-      ['TweetHunter', 'tweethunter.io', 'Marketing & Ads', 'Paid', '7-day trial', 'Grow on X with AI tweet drafts and scheduling.'],
-      ['Hypefury', 'hypefury.com', 'Marketing & Ads', 'Paid', '14-day trial', 'Social scheduling and automated thread creator.'],
-      ['Typefully', 'typefully.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Clean writing editor for X, LinkedIn & Threads.'],
-      ['Buffer AI', 'buffer.com', 'Marketing & Ads', 'Limit', '3 channels', 'Social scheduler with built-in AI post assistant.'],
-      ['Hootsuite OwlyWriter', 'hootsuite.com', 'Marketing & Ads', 'Paid', '30-day trial', 'Enterprise social management with OwlyWriter AI.'],
-      ['Sprout Social AI', 'sproutsocial.com', 'Marketing & Ads', 'Paid', '30-day trial', 'Social listening and publishing powered by AI.'],
-      ['Later AI', 'later.com', 'Marketing & Ads', 'Paid', '14-day trial', 'Visual Instagram planner with AI caption generator.'],
-      ['Flick', 'flick.social', 'Marketing & Ads', 'Paid', '7-day trial', 'Social media assistant for hashtags and content ideas.'],
-      ['Metricool', 'metricool.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Social analytics, planning & AI copy assistant.'],
-      ['Publer', 'publer.io', 'Marketing & Ads', 'Limit', 'Free tier', 'Schedule and generate social content across channels.'],
-      ['ContentStudio', 'contentstudio.io', 'Marketing & Ads', 'Paid', '14-day trial', 'Unified social media management and AI writing suite.'],
-      ['FeedHive', 'feedhive.com', 'Marketing & Ads', 'Paid', '7-day trial', 'AI-powered social scheduling with viral prediction.'],
-      ['ManyChat', 'manychat.com', 'Marketing & Ads', 'Limit', '1k contacts', 'Automate Instagram, WhatsApp & Messenger DM funnels.'],
-      ['Tidio', 'tidio.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Live chat and Lyro AI customer support agent.'],
-      ['Intercom Fin', 'intercom.com/fin', 'Marketing & Ads', 'Paid', 'Per resolution', 'AI customer service agent grounded in help docs.'],
-      ['Zendesk AI', 'zendesk.com/service/ai', 'Marketing & Ads', 'Paid', 'Enterprise', 'Automated ticket triage and AI agent copilot.'],
-      ['Drift', 'salesloft.com/platform/drift', 'Marketing & Ads', 'Paid', 'Enterprise', 'Conversational AI for B2B website lead capture.'],
-      ['Ada', 'ada.cx', 'Marketing & Ads', 'Paid', 'Enterprise', 'Automated enterprise customer service AI agent.'],
-      ['Botpress', 'botpress.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Build and deploy LLM-powered chatbots visually.'],
-      ['Voiceflow', 'voiceflow.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Collaborative platform for designing AI chat agents.'],
-      ['Chatbase', 'chatbase.co', 'Marketing & Ads', 'Limit', 'Free tier', 'Train a custom GPT chatbot on your website data.'],
-      ['CustomGPT', 'customgpt.ai', 'Marketing & Ads', 'Paid', 'Subscription', 'No-code custom AI chatbots with strict citations.'],
-      ['Dante AI', 'dante-ai.com', 'Marketing & Ads', 'Limit', 'Free tier', 'Custom AI knowledge base chatbots for websites.'],
-      ['SiteGPT', 'sitegpt.ai', 'Marketing & Ads', 'Paid', 'Subscription', 'Personalized AI support bots trained on your site.'],
-      ['Mendable', 'mendable.ai', 'Marketing & Ads', 'Paid', 'Trial only', 'AI search and chat for technical documentation.'],
-      ['Kustomer', 'kustomer.com', 'Marketing & Ads', 'Paid', 'Enterprise', 'CRM-first customer service platform with AI agents.'],
-      ['Gorgias', 'gorgias.com', 'Marketing & Ads', 'Paid', 'Subscription', 'E-commerce helpdesk with automated AI responses.'],
-      ['Klaviyo AI', 'klaviyo.com', 'Marketing & Ads', 'Limit', '250 contacts', 'E-commerce email and SMS powered by predictive AI.'],
-      ['Persado', 'persado.com', 'Marketing & Ads', 'Paid', 'Enterprise', 'Motivation AI optimizing enterprise marketing copy.'],
-      ['Phrasee', 'phrasee.co', 'Marketing & Ads', 'Paid', 'Enterprise', 'AI copy optimization for subject lines and push.'],
-      ['Mutiny', 'mutinyhq.com', 'Marketing & Ads', 'Paid', 'Enterprise', 'No-code AI personalization for B2B landing pages.'],
-
-      // --- Productivity & Notes (45) ---
-      ['Notion AI', 'notion.so', 'Productivity & Notes', 'Limit', 'Limited free', 'Draft, summarize, and query workspace docs with AI.'],
-      ['Coda AI', 'coda.io', 'Productivity & Notes', 'Limit', 'Free tier', 'All-in-one doc platform with built-in AI helpers.'],
-      ['Obsidian Smart', 'obsidian.md', 'Productivity & Notes', 'Free', 'Free plugin', 'Local-first notes enhanced with AI semantic links.'],
-      ['Mem.ai', 'mem.ai', 'Productivity & Notes', 'Paid', 'Subscription', 'Self-organizing AI note workspace for personal memory.'],
-      ['Reflect', 'reflect.app', 'Productivity & Notes', 'Paid', '14-day trial', 'Networked note-taking with Whisper and GPT built in.'],
-      ['Tana', 'tana.inc', 'Productivity & Notes', 'Limit', 'Free tier', 'Outliner workspace with AI supertags and voice capture.'],
-      ['Capacities', 'capacities.io', 'Productivity & Notes', 'Limit', 'Free tier', 'Object-based note-taking studio with AI assistant.'],
-      ['Logseq', 'logseq.com', 'Productivity & Notes', 'Open Source', '100% free', 'Privacy-first open-source knowledge graph outliner.'],
-      ['Craft AI', 'craft.do', 'Productivity & Notes', 'Limit', 'Free tier', 'Beautiful document editor with built-in AI writer.'],
-      ['Roam Research', 'roamresearch.com', 'Productivity & Notes', 'Paid', '31-day trial', 'Networked thought tool supporting AI community plugins.'],
-      ['Reclaim.ai', 'reclaim.ai', 'Productivity & Notes', 'Limit', 'Free lite', 'Smart calendar defense for habits, tasks & focus time.'],
-      ['Motion', 'usemotion.com', 'Productivity & Notes', 'Paid', '7-day trial', 'AI calendar that auto-schedules tasks and meetings.'],
-      ['Clockwise', 'getclockwise.com', 'Productivity & Notes', 'Limit', 'Free starter', 'AI scheduling optimizing team focus blocks daily.'],
-      ['Sunsama', 'sunsama.com', 'Productivity & Notes', 'Paid', '14-day trial', 'Calm daily planner syncing tasks and calendars.'],
-      ['Akiflow', 'akiflow.com', 'Productivity & Notes', 'Paid', '7-day trial', 'Time-blocking command bar unifying all your tasks.'],
-      ['Morgen', 'morgen.so', 'Productivity & Notes', 'Limit', 'Free basic', 'Cross-platform calendar with AI daily planning.'],
-      ['Fantastical', 'flexibits.com/fantastical', 'Productivity & Notes', 'Limit', 'Free tier', 'Natural-language calendar app for Apple devices.'],
-      ['Superhuman', 'superhuman.com', 'Productivity & Notes', 'Paid', 'Subscription', 'Fastest email client with AI drafting & auto-triage.'],
-      ['Shortwave', 'shortwave.com', 'Productivity & Notes', 'Limit', 'Free tier', 'Modern Gmail client with AI search and summaries.'],
-      ['Spark AI', 'sparkmailapp.com', 'Productivity & Notes', 'Limit', 'Free tier', 'Smart email client with AI reply and summaries.'],
-      ['SaneBox', 'sanebox.com', 'Productivity & Notes', 'Paid', '14-day trial', 'AI inbox filtering that keeps distractions out.'],
-      ['Missive', 'missiveapp.com', 'Productivity & Notes', 'Limit', 'Free tier', 'Collaborative team inbox with OpenAI integration.'],
-      ['Slack AI', 'slack.com/features/ai', 'Productivity & Notes', 'Paid', 'Add-on', 'Summarize channels, threads, and search with Slack AI.'],
-      ['Microsoft 365 Copilot', 'microsoft.com/microsoft-365/copilot', 'Productivity & Notes', 'Paid', 'Add-on', 'AI built into Word, Excel, PowerPoint, and Outlook.'],
-      ['Workspace Gemini', 'workspace.google.com', 'Productivity & Notes', 'Paid', 'Workspace', 'Gemini AI across Gmail, Docs, Sheets, and Meet.'],
-      ['Zoom AI Companion', 'zoom.us/ai-assistant', 'Productivity & Notes', 'Limit', 'Included', 'Meeting summaries, chat drafts & smart recordings.'],
-      ['Teams Copilot', 'microsoft.com/microsoft-teams', 'Productivity & Notes', 'Paid', 'Add-on', 'Real-time meeting recaps and action items in Teams.'],
-      ['tl;dv', 'tldv.io', 'Productivity & Notes', 'Limit', 'Free tier', 'Record, transcribe, and clip Zoom/Meet calls free.'],
-      ['Read.ai', 'read.ai', 'Productivity & Notes', 'Limit', '5 meetings/mo', 'AI meeting summaries, coaching, and engagement metrics.'],
-      ['Tactiq', 'tactiq.io', 'Productivity & Notes', 'Limit', '10/mo free', 'Live transcript extension for Meet, Zoom, and Teams.'],
-      ['Jamie', 'meetjamie.ai', 'Productivity & Notes', 'Limit', 'Free meetings', 'Bot-free AI meeting assistant for macOS and Windows.'],
-      ['Sembly', 'sembly.ai', 'Productivity & Notes', 'Limit', 'Free tier', 'AI team assistant turning meetings into tasks.'],
-      ['Grain', 'grain.com', 'Productivity & Notes', 'Limit', 'Free tier', 'Record, highlight, and share customer call moments.'],
-      ['Avoma', 'avoma.com', 'Productivity & Notes', 'Paid', '14-day trial', 'End-to-end AI meeting assistant for revenue teams.'],
-      ['Gong', 'gong.io', 'Productivity & Notes', 'Paid', 'Enterprise', 'Revenue intelligence analyzing customer calls with AI.'],
-      ['Chorus', 'zoominfo.com/products/chorus', 'Productivity & Notes', 'Paid', 'Enterprise', 'Conversation intelligence for sales organizations.'],
-      ['Zapier', 'zapier.com', 'Productivity & Notes', 'Limit', '100 tasks/mo', 'Connect and automate workflows across 7,000+ apps.'],
-      ['Make', 'make.com', 'Productivity & Notes', 'Limit', '1k ops/mo', 'Visual no-code automation builder for complex flows.'],
-      ['Bardeen', 'bardeen.ai', 'Productivity & Notes', 'Limit', 'Free credits', 'Browser automation agent for repetitive web tasks.'],
-      ['Magical AI', 'getmagical.com', 'Productivity & Notes', 'Limit', 'Free ext', 'Transfer data between tabs and CRM with zero code.'],
-      ['Harpa AI', 'harpa.ai', 'Productivity & Notes', 'Limit', 'Free ext', 'Hybrid AI browser automation agent for Chrome.'],
-      ['Monica', 'monica.im', 'Productivity & Notes', 'Limit', 'Daily quota', 'All-in-one AI browser copilot for chat & summaries.'],
-      ['Sider', 'sider.ai', 'Productivity & Notes', 'Limit', 'Daily credits', 'Multi-model AI sidebar for reading and writing online.'],
-      ['Merlin', 'getmerlin.in', 'Productivity & Notes', 'Limit', 'Daily queries', 'Quick shortcut AI assistant across any website.'],
-      ['MaxAI', 'maxai.me', 'Productivity & Notes', 'Limit', 'Free tier', 'One-click AI sidebar to summarize, translate & draft.'],
-
-      // --- Research & Data (40) ---
-      ['Consensus', 'consensus.app', 'Research & Data', 'Limit', 'Free search', 'AI search engine grounded in peer-reviewed science.'],
-      ['Elicit', 'elicit.com', 'Research & Data', 'Limit', 'Free credits', 'Automate literature reviews and extract paper data.'],
-      ['Scite.ai', 'scite.ai', 'Research & Data', 'Paid', 'Trial only', 'Smart citations showing supporting or contrasting proof.'],
-      ['Semantic Scholar', 'semanticscholar.org', 'Research & Data', 'Free', '100% free', 'Free AI-powered research engine for scientific papers.'],
-      ['Connected Papers', 'connectedpapers.com', 'Research & Data', 'Limit', '5 graphs/mo', 'Visual graph tool exploring related academic papers.'],
-      ['ResearchRabbit', 'researchrabbit.ai', 'Research & Data', 'Free', '100% free', 'Interactive discovery tool for literature collections.'],
-      ['Litmaps', 'litmaps.com', 'Research & Data', 'Limit', 'Free tier', 'Visualize and monitor research citations over time.'],
-      ['Inciteful', 'inciteful.xyz', 'Research & Data', 'Free', '100% free', 'Network analysis tool to discover key academic papers.'],
-      ['Scholarcy', 'scholarcy.com', 'Research & Data', 'Limit', 'Free summaries', 'Turn long research papers into structured flashcards.'],
-      ['SciSpace', 'typeset.io', 'Research & Data', 'Limit', 'Free tier', 'AI copilot to read, explain & summarize science PDFs.'],
-      ['Humata', 'humata.ai', 'Research & Data', 'Limit', '60 free pages', 'Ask questions and get cited answers from long PDFs.'],
-      ['ChatPDF', 'chatpdf.com', 'Research & Data', 'Limit', '2 PDFs/day', 'Chat with textbooks, manuals, and research papers fast.'],
-      ['AskYourPDF', 'askyourpdf.com', 'Research & Data', 'Limit', 'Free tier', 'Upload and query multiple PDF documents with AI.'],
-      ['PDF.ai', 'pdf.ai', 'Research & Data', 'Limit', 'Free doc', 'Chat with contracts, financial reports, and manuals.'],
-      ['Sharly', 'sharly.ai', 'Research & Data', 'Limit', 'Free tier', 'Cross-document AI summarization and Q&A workspace.'],
-      ['Upword', 'upword.ai', 'Research & Data', 'Limit', 'Free tier', 'AI research assistant generating crisp study summaries.'],
-      ['Genei', 'genei.io', 'Research & Data', 'Paid', '14-day trial', 'Summarize background reading and produce research faster.'],
-      ['AlphaFold', 'alphafoldserver.com', 'Research & Data', 'Free', 'Free research', 'Google DeepMind protein structure prediction model.'],
-      ['ESMFold', 'esmatlas.com', 'Research & Data', 'Open Source', '100% free', 'Fast open metagenomic protein folding atlas by Meta.'],
-      ['Wolfram Alpha', 'wolframalpha.com', 'Research & Data', 'Limit', 'Free queries', 'Computational knowledge engine for math and science.'],
-      ['Julius AI', 'julius.ai', 'Research & Data', 'Limit', '15 msgs/mo', 'Analyze spreadsheets, plot charts & run Python code.'],
-      ['Rows AI', 'rows.com', 'Research & Data', 'Limit', 'Free tier', 'Modern spreadsheet with built-in AI data analyst.'],
-      ['Quadratic', 'quadratichq.com', 'Research & Data', 'Limit', 'Free tier', 'Spreadsheet with Python, SQL, and AI built right in.'],
-      ['Obviously AI', 'obviously.ai', 'Research & Data', 'Paid', 'Subscription', 'No-code predictive modeling on business datasets.'],
-      ['Dataiku', 'dataiku.com', 'Research & Data', 'Paid', 'Enterprise', 'Enterprise platform for everyday AI and data science.'],
-      ['Databricks', 'databricks.com', 'Research & Data', 'Paid', 'Trial credit', 'Lakehouse platform for big data and generative AI.'],
-      ['BigQuery ML', 'cloud.google.com/bigquery', 'Research & Data', 'Limit', 'Free sandbox', 'Build and execute ML models directly using SQL.'],
-      ['Hex', 'hex.tech', 'Research & Data', 'Limit', 'Free tier', 'Collaborative data notebooks with built-in AI magic.'],
-      ['Deepnote', 'deepnote.com', 'Research & Data', 'Limit', 'Free tier', 'Modern collaborative data notebook with AI copilot.'],
-      ['Kaggle Hub', 'kaggle.com/datasets', 'Research & Data', 'Free', '100% free', 'Open datasets, competitions, and community notebooks.'],
-      ['Hugging Face', 'huggingface.co', 'Research & Data', 'Open Source', 'Open hub', 'Home of open-source models, datasets, and live Spaces.'],
-      ['Papers with Code', 'paperswithcode.com', 'Research & Data', 'Free', '100% free', 'Free resource linking ML research papers with code.'],
-      ['arXiv', 'arxiv.org', 'Research & Data', 'Free', '100% free', 'Open-access archive for AI, math, and physics preprints.'],
-      ['OpenAlex', 'openalex.org', 'Research & Data', 'Open Source', '100% free', 'Open index of hundreds of millions of scholarly works.'],
-      ['Dimensions', 'dimensions.ai', 'Research & Data', 'Limit', 'Free web app', 'Linked research database for papers, grants & patents.'],
-      ['Zotero', 'zotero.org', 'Research & Data', 'Open Source', '100% free', 'Open-source reference manager with AI reader plugins.'],
-      ['Mendeley', 'mendeley.com', 'Research & Data', 'Limit', 'Free storage', 'Reference manager and academic social network.'],
-      ['NotebookLM Research', 'notebooklm.google.com', 'Research & Data', 'Free', 'Free Google', 'Synthesize large source libraries with grounded citations.'],
-      ['Perplexity Deep Research', 'perplexity.ai', 'Research & Data', 'Limit', 'Free daily', 'Multi-step autonomous web research and cited reports.'],
-      ['OpenAI Deep Research', 'openai.com/index/introducing-deep-research', 'Research & Data', 'Paid', 'ChatGPT plans', 'Autonomous analyst generating comprehensive cited reports.'],
-
-      // --- Open Source & Local AI (45) ---
-      ['Ollama', 'ollama.com', 'Open Source & Local', 'Open Source', '100% free', 'Run Llama, DeepSeek, and Qwen locally via one command.'],
-      ['LM Studio', 'lmstudio.ai', 'Open Source & Local', 'Free', 'Free desktop', 'Discover, download, and run local LLMs offline easily.'],
-      ['Jan', 'jan.ai', 'Open Source & Local', 'Open Source', '100% free', 'Open-source ChatGPT alternative running 100% offline.'],
-      ['GPT4All', 'nomic.ai/gpt4all', 'Open Source & Local', 'Open Source', '100% free', 'Run private local chatbots on consumer CPUs & GPUs.'],
-      ['KoboldCpp', 'github.com/LostRuins/koboldcpp', 'Open Source & Local', 'Open Source', '100% free', 'Lightweight single-file runner for GGUF local models.'],
-      ['SillyTavern', 'sillytavern.app', 'Open Source & Local', 'Open Source', '100% free', 'Power-user frontend for local LLMs and roleplay.'],
-      ['Open WebUI', 'openwebui.com', 'Open Source & Local', 'Open Source', '100% free', 'Feature-rich self-hosted web interface for Ollama.'],
-      ['AnythingLLM', 'anythingllm.com', 'Open Source & Local', 'Open Source', '100% free', 'All-in-one desktop app to chat with local docs & RAG.'],
-      ['LibreChat', 'librechat.ai', 'Open Source & Local', 'Open Source', '100% free', 'Open-source unified chat UI for all AI providers.'],
-      ['LobeChat', 'lobehub.com', 'Open Source & Local', 'Open Source', '100% free', 'Sleek open-source AI chat framework with plugins.'],
-      ['ComfyUI', 'comfy.org', 'Open Source & Local', 'Open Source', '100% free', 'Node-based GUI for Stable Diffusion, Flux & video AI.'],
-      ['Automatic1111', 'github.com/AUTOMATIC1111/stable-diffusion-webui', 'Open Source & Local', 'Open Source', '100% free', 'Classic full-featured web UI for Stable Diffusion.'],
-      ['Forge WebUI', 'github.com/lllyasviel/stable-diffusion-webui-forge', 'Open Source & Local', 'Open Source', '100% free', 'Faster, lower-VRAM fork of Automatic1111 WebUI.'],
-      ['Fooocus', 'github.com/lllyasviel/Fooocus', 'Open Source & Local', 'Open Source', '100% free', 'Simple Midjourney-like offline SDXL image generator.'],
-      ['InvokeAI', 'invoke.ai', 'Open Source & Local', 'Open Source', 'Open core', 'Creative studio canvas for open-source image models.'],
-      ['SwarmUI', 'github.com/mcmonkeyprojects/SwarmUI', 'Open Source & Local', 'Open Source', '100% free', 'Modular multi-GPU UI for ComfyUI and image gen.'],
-      ['Kohya_ss', 'github.com/bmaltais/kohya_ss', 'Open Source & Local', 'Open Source', '100% free', 'GUI for training custom LoRAs and DreamBooth models.'],
-      ['OneTrainer', 'github.com/Nerogar/OneTrainer', 'Open Source & Local', 'Open Source', '100% free', 'All-in-one trainer for Stable Diffusion & Flux LoRAs.'],
-      ['Diffusers', 'github.com/huggingface/diffusers', 'Open Source & Local', 'Open Source', '100% free', 'Hugging Face library for pretrained diffusion models.'],
-      ['Transformers', 'github.com/huggingface/transformers', 'Open Source & Local', 'Open Source', '100% free', 'Standard open-source library for modern ML models.'],
-      ['llama.cpp', 'github.com/ggml-org/llama.cpp', 'Open Source & Local', 'Open Source', '100% free', 'Fast C/C++ inference engine for local LLM execution.'],
-      ['ExLlamaV2', 'github.com/turboderp/exllamav2', 'Open Source & Local', 'Open Source', '100% free', 'Ultra-fast quantized LLM inference for NVIDIA GPUs.'],
-      ['TensorRT-LLM', 'github.com/NVIDIA/TensorRT-LLM', 'Open Source & Local', 'Open Source', '100% free', 'NVIDIA library to accelerate LLM serving latency.'],
-      ['TGI', 'github.com/huggingface/text-generation-inference', 'Open Source & Local', 'Open Source', '100% free', 'Production toolkit for deploying open-source LLMs.'],
-      ['LocalAI', 'localai.io', 'Open Source & Local', 'Open Source', '100% free', 'Drop-in OpenAI-compatible REST API for local hardware.'],
-      ['Oobabooga', 'github.com/oobabooga/text-generation-webui', 'Open Source & Local', 'Open Source', '100% free', 'Popular local web UI for running quantized LLMs.'],
-      ['PrivateGPT', 'github.com/zylon-ai/private-gpt', 'Open Source & Local', 'Open Source', '100% free', 'Ask questions about private documents 100% offline.'],
-      ['Quivr', 'quivr.com', 'Open Source & Local', 'Open Source', 'Open core', 'Open-source second brain for personal AI RAG search.'],
-      ['Danswer', 'danswer.dev', 'Open Source & Local', 'Open Source', '100% free', 'Open-source enterprise search across team tools.'],
-      ['Onyx', 'onyx.app', 'Open Source & Local', 'Open Source', 'Open core', 'Open-source AI chat & enterprise knowledge search.'],
-      ['RagFlow', 'ragflow.io', 'Open Source & Local', 'Open Source', '100% free', 'Deep document understanding RAG engine for teams.'],
-      ['MaxKB', 'github.com/1Panel-dev/MaxKB', 'Open Source & Local', 'Open Source', '100% free', 'Ready-to-use open-source knowledge base Q&A system.'],
-      ['Bisheng', 'github.com/dataelement/bisheng', 'Open Source & Local', 'Open Source', '100% free', 'Open-source LLM dev platform for enterprise apps.'],
-      ['FastGPT', 'fastgpt.in', 'Open Source & Local', 'Open Source', 'Open core', 'Knowledge-based QA system with visual workflow UI.'],
-      ['ChatTTS', 'github.com/2noise/ChatTTS', 'Open Source & Local', 'Open Source', '100% free', 'Generative speech model tuned for natural dialogue.'],
-      ['OpenVoice', 'github.com/myshell-ai/OpenVoice', 'Open Source & Local', 'Open Source', '100% free', 'Instant versatile voice cloning model by MyShell.'],
-      ['F5-TTS', 'github.com/SWivid/F5-TTS', 'Open Source & Local', 'Open Source', '100% free', 'Fast zero-shot voice cloning via flow matching.'],
-      ['RVC', 'github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI', 'Open Source & Local', 'Open Source', '100% free', 'Retrieval-based AI voice conversion web toolkit.'],
-      ['Applio', 'applio.org', 'Open Source & Local', 'Open Source', '100% free', 'Clean, easy-to-use fork of RVC voice cloning suite.'],
-      ['WhisperX', 'github.com/m-bain/whisperX', 'Open Source & Local', 'Open Source', '100% free', 'Fast speech recognition with word-level timestamps.'],
-      ['Faster-Whisper', 'github.com/SYSTRAN/faster-whisper', 'Open Source & Local', 'Open Source', '100% free', '4x faster Whisper transcription using CTranslate2.'],
-      ['FramePack', 'github.com/lllyasviel/FramePack', 'Open Source & Local', 'Open Source', '100% free', 'Next-frame video generation running on low VRAM GPUs.'],
-      ['Wan2GP', 'github.com/deepbeepmeep/Wan2GP', 'Open Source & Local', 'Open Source', '100% free', 'Optimized local video generation for consumer GPUs.'],
-      ['Pinokio', 'pinokio.computer', 'Open Source & Local', 'Free', '100% free', 'One-click browser to install and run AI apps locally.'],
-      ['Stability Matrix', 'github.com/LykosAI/StabilityMatrix', 'Open Source & Local', 'Open Source', '100% free', 'Multi-platform package manager for image AI WebUIs.']
-    ];
-
-    const TOOLS = RAW_TOOLS.map((entry, idx) => {
-      const [name, rawDomain, category, pricing, limitNote, desc] = entry;
-      const url = rawDomain.startsWith('http') ? rawDomain : `https://${rawDomain}`;
-      const domain = rawDomain.replace(/^https?:\/\//, '').split('/')[0];
-      return {
-        id: `${domain}-${idx}`,
-        name,
-        domain,
-        url,
-        category,
-        pricing,
-        limitNote,
-        desc,
-        logo: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`
-      };
+    // Theme persistence
+    const savedTheme = localStorage.getItem("sch_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "Light Mode" : "Dark Mode";
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("sch_theme", next);
+      themeToggle.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
     });
 
-    // ============================================================
-    // 3. State
-    // ============================================================
-    const PAGE_SIZE = 60;
-    let activeCategory = 'All';
-    let activePricing = 'All Pricing';
-    let searchQuery = '';
-    let visibleCount = PAGE_SIZE;
-
-    let savedIds = [];
-    try {
-      savedIds = JSON.parse(localStorage.getItem('sch_liquid_saved') || '[]');
-    } catch {
-      savedIds = [];
+    function getFaviconUrl(url) {
+      try {
+        const domain = new URL(url).hostname;
+        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+      } catch {
+        return "";
+      }
     }
 
-    // ============================================================
-    // 4. Helpers
-    // ============================================================
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    function badgeClass(price) {
+      if (price === "Free") return "badge-free";
+      if (price === "Limit") return "badge-limit";
+      if (price === "Paid") return "badge-paid";
+      return "badge-os";
     }
 
-    function getMonogram(name) {
-      return name
-        .replace(/[^a-zA-Z0-9 ]/g, '')
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(w => w[0].toUpperCase())
-        .join('') || 'AI';
-    }
+    function renderPills() {
+      catPills.innerHTML = CATEGORIES.map(cat => `
+        <button class="pill ${cat === activeCat ? "active" : ""}" data-cat="${cat}" type="button">${cat}</button>
+      `).join("");
 
-    function getPricingClass(pricing) {
-      if (pricing === 'Free') return 'status-free';
-      if (pricing === 'Limit') return 'status-limit';
-      if (pricing === 'Paid') return 'status-paid';
-      return 'status-open';
-    }
+      pricePills.innerHTML = PRICES.map(p => `
+        <button class="pill ${p === activePrice ? "active" : ""}" data-price="${p}" type="button">${p === "All" ? "All Pricing" : p}</button>
+      `).join("");
 
-    function getFilteredTools() {
-      const q = searchQuery.trim().toLowerCase();
-      return TOOLS.filter(tool => {
-        if (activeCategory === 'Saved') {
-          if (!savedIds.includes(tool.id)) return false;
-        } else if (activeCategory !== 'All' && tool.category !== activeCategory) {
-          return false;
-        }
-        if (activePricing !== 'All Pricing' && tool.pricing !== activePricing) {
-          return false;
-        }
-        if (q) {
-          const hay = `${tool.name} ${tool.category} ${tool.desc} ${tool.pricing} ${tool.limitNote} ${tool.domain}`.toLowerCase();
-          return hay.includes(q);
-        }
-        return true;
+      catPills.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderPills();
+          renderTools();
+        });
+      });
+
+      pricePills.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePrice = btn.dataset.price;
+          renderPills();
+          renderTools();
+        });
       });
     }
 
-    // ============================================================
-    // 5. Render Functions
-    // ============================================================
-    function renderCategories() {
-      const bar = document.getElementById('catBar');
-      bar.innerHTML = CATEGORIES.map(cat => {
-        const count = cat === 'All'
-          ? TOOLS.length
-          : cat === 'Saved'
-            ? savedIds.length
-            : TOOLS.filter(t => t.category === cat).length;
-        const active = activeCategory === cat;
-        return `
-          <button class="glass-pill-btn cat-pill ${active ? 'active' : ''}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
-            <span>${cat}</span>
-            <span class="count-chip">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderPricingFilters() {
-      const row = document.getElementById('priceRow');
-      row.innerHTML = PRICING_FILTERS.map(p => {
-        const count = p === 'All Pricing'
-          ? TOOLS.length
-          : TOOLS.filter(t => t.pricing === p).length;
-        const active = activePricing === p;
-        return `
-          <button class="glass-pill-btn price-pill ${active ? 'active' : ''}" onclick="selectPricing('${p}')">
-            <span>${p}</span>
-            <span class="count-chip">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderGrid() {
-      const filtered = getFilteredTools();
-      const grid = document.getElementById('toolsGrid');
-      const empty = document.getElementById('emptyState');
-      const pBar = document.getElementById('paginationBar');
-      const loadBtn = document.getElementById('loadMoreBtn');
-      const showAllBtn = document.getElementById('showAllBtn');
-
-      document.getElementById('savedCountBadge').textContent = savedIds.length;
-      document.getElementById('activeCatLabel').textContent = activeCategory;
-      document.getElementById('resultsCount').textContent = `${filtered.length} tool${filtered.length === 1 ? '' : 's'}`;
-
-      const savedHeaderBtn = document.getElementById('savedHeaderBtn');
-      const savedHeaderIcon = document.getElementById('savedHeaderIcon');
-      if (activeCategory === 'Saved') {
-        savedHeaderBtn.classList.add('active');
-        savedHeaderIcon.setAttribute('fill', 'currentColor');
+    function toggleSave(name) {
+      if (savedTools.includes(name)) {
+        savedTools = savedTools.filter(n => n !== name);
       } else {
-        savedHeaderBtn.classList.remove('active');
-        savedHeaderIcon.setAttribute('fill', 'none');
+        savedTools.push(name);
       }
+      localStorage.setItem("sch_saved_tools", JSON.stringify(savedTools));
+      renderTools();
+    }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.add('visible');
-        pBar.classList.add('hidden');
+    function renderTools() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = TOOLS.filter(tool => {
+        const matchesCat =
+          activeCat === "All" ||
+          (activeCat === "Saved" ? savedTools.includes(tool.name) : tool.cat === activeCat);
+        const matchesPrice = activePrice === "All" || tool.price === activePrice;
+        const matchesSearch =
+          !q ||
+          tool.name.toLowerCase().includes(q) ||
+          tool.desc.toLowerCase().includes(q) ||
+          tool.cat.toLowerCase().includes(q);
+        return matchesCat && matchesPrice && matchesSearch;
+      });
+
+      resultsCount.textContent = `${filtered.length} tool${filtered.length === 1 ? "" : "s"} found`;
+      savedCount.textContent = `${savedTools.length} saved`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No tools matched your filter. Try clearing the search or choosing "All".</div>`;
         return;
       }
 
-      empty.classList.remove('visible');
-      const slice = filtered.slice(0, visibleCount);
-
-      grid.innerHTML = slice.map(tool => {
-        const isSaved = savedIds.includes(tool.id);
-        const monogram = getMonogram(tool.name);
-        const pClass = getPricingClass(tool.pricing);
+      grid.innerHTML = filtered.map(tool => {
+        const isSaved = savedTools.includes(tool.name);
+        const initial = tool.name.charAt(0).toUpperCase();
+        const logoUrl = getFaviconUrl(tool.url);
         return `
-          <article class="tool-card">
-            <div>
-              <div class="card-top">
-                <a class="card-brand" href="${tool.url}" target="_blank" rel="noopener noreferrer">
-                  <div class="logo-squircle">
-                    <img
-                      src="${tool.logo}"
-                      alt="${tool.name} logo"
-                      loading="lazy"
-                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                    />
-                    <span class="logo-fallback">${monogram}</span>
-                  </div>
-                  <div class="card-title-wrap">
-                    <div class="card-title">${tool.name}</div>
-                    <div class="card-cat">${tool.category}</div>
-                  </div>
-                </a>
-                <button class="fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${tool.id}')" aria-label="Save ${tool.name}">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-                  </svg>
-                </button>
+          <article class="card">
+            <div class="card-top">
+              <div class="tool-id">
+                <div class="tool-logo">
+                  <img src="${logoUrl}" alt="${tool.name} logo" loading="lazy" onerror="this.remove(); this.parentElement.textContent='${initial}';" />
+                </div>
+                <div style="min-width:0">
+                  <div class="tool-name">${tool.name}</div>
+                  <div class="tool-cat">${tool.cat}</div>
+                </div>
               </div>
-              <p class="card-desc" style="margin-top: 12px;">${tool.desc}</p>
+              <button class="fav-btn ${isSaved ? "saved" : ""}" data-save="${tool.name}" type="button" title="${isSaved ? "Remove from saved" : "Save tool"}">
+                ${isSaved ? "&#9733;" : "&#9734;"}
+              </button>
             </div>
-            <div class="card-bottom">
-              <div class="pricing-group">
-                <span class="status-pill ${pClass}">
-                  <span class="status-dot"></span>
-                  ${tool.pricing}
-                </span>
-                <span class="limit-note" title="${tool.limitNote}">${tool.limitNote}</span>
-              </div>
-              <a class="open-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">
-                Open &#8599;
-              </a>
+            <p class="card-desc">${tool.desc}</p>
+            <div class="card-footer">
+              <span class="badge ${badgeClass(tool.price)}">${tool.price}</span>
+              <a class="visit-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
 
-      const remaining = filtered.length - visibleCount;
-      if (remaining > 0) {
-        pBar.classList.remove('hidden');
-        const nextBatch = Math.min(PAGE_SIZE, remaining);
-        loadBtn.textContent = `Load More (+${nextBatch})`;
-        showAllBtn.textContent = `Show All (${filtered.length})`;
-      } else {
-        pBar.classList.add('hidden');
-      }
+      grid.querySelectorAll("[data-save]").forEach(btn => {
+        btn.addEventListener("click", () => toggleSave(btn.dataset.save));
+      });
     }
 
-    // ============================================================
-    // 6. Interactions
-    // ============================================================
-    function selectCategory(cat) {
-      activeCategory = cat;
-      visibleCount = PAGE_SIZE;
-      renderCategories();
-      renderGrid();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderTools();
+    });
 
-    function selectPricing(price) {
-      activePricing = price;
-      visibleCount = PAGE_SIZE;
-      renderPricingFilters();
-      renderGrid();
-    }
-
-    function onSearchInput() {
-      const val = document.getElementById('searchInput').value;
-      searchQuery = val;
-      visibleCount = PAGE_SIZE;
-      document.getElementById('clearBtn').classList.toggle('visible', val.length > 0);
-      renderGrid();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      searchQuery = '';
-      visibleCount = PAGE_SIZE;
-      document.getElementById('clearBtn').classList.remove('visible');
-      renderGrid();
-    }
-
-    function toggleSave(id) {
-      if (savedIds.includes(id)) {
-        savedIds = savedIds.filter(x => x !== id);
-        showToast('Removed from Saved');
-      } else {
-        savedIds.push(id);
-        showToast('Saved to Favorites');
-      }
-      localStorage.setItem('sch_liquid_saved', JSON.stringify(savedIds));
-      renderCategories();
-      renderGrid();
-    }
-
-    function loadMore() {
-      visibleCount += PAGE_SIZE;
-      renderGrid();
-    }
-
-    function showAll() {
-      visibleCount = TOOLS.length;
-      renderGrid();
-    }
-
-    function resetAll() {
-      activeCategory = 'All';
-      activePricing = 'All Pricing';
-      visibleCount = PAGE_SIZE;
-      clearSearch();
-      renderCategories();
-      renderPricingFilters();
-      renderGrid();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('sch_liquid_theme', isDark ? 'dark' : 'light');
-    }
-
-    // Boot
-    window.onload = function () {
-      const savedTheme = localStorage.getItem('sch_liquid_theme');
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      document.getElementById('totalBadgeText').textContent = `${TOOLS.length} Tools`;
-      document.getElementById('footerStats').textContent = `${TOOLS.length} curated AI tools across 14 categories`;
-      renderCategories();
-      renderPricingFilters();
-      renderGrid();
-    };
+    renderPills();
+    renderTools();
   </script>
 </body>
 </html>
